@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novena de Aguinaldos</title>
+<meta name="claude:search" content="Novena de Aguinaldos colombiana para leer en el celular, del 16 al 24 de diciembre. Cada noche se recorre paso a paso, en orden, con botones grandes de anterior y siguiente: oraciones, consideración del día, gozos con su coro y villancicos. Letra grande y ajustable, pensada para que la lean niños, con contadores de Avemarías y Glorias, crónica histórica y glosario.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#22355f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Novena">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--card:#ffffff;--ink:#1d2740;--soft:#55607a;--navy:#22355f;--red:#b3202a;--gold:#e3a21a;--gold2:#fff1cc;--line:#e7e2d6;--fs:21px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1830;--card:#17223f;--ink:#f3eee2;--soft:#b9c0d4;--navy:#9db4ff;--red:#ff7a7f;--gold:#f2b632;--gold2:#2b2a24;--line:#2b3757;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1830;--card:#17223f;--ink:#f3eee2;--soft:#b9c0d4;--navy:#9db4ff;--red:#ff7a7f;--gold:#f2b632;--gold2:#2b2a24;--line:#2b3757;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Andika,system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#22355f;color:#fff}
+#bar .t{flex:1;font:600 17px/1.2 Fredoka,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font:600 17px Fredoka,system-ui,sans-serif;padding:0 10px}
+.ib svg{width:24px;height:24px}
+#prog{display:flex;gap:4px;padding:0 10px 8px;background:#22355f}
+#prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+#prog i.on{background:#e3a21a}
+</style>
+<header id="bar">
+  <button class="ib" id="bHome" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+  <div class="t" id="bTitle">Novena de Aguinaldos</div>
+  <button class="ib" id="bMenos" aria-label="Letra más pequeña">A−</button>
+  <button class="ib" id="bMas" aria-label="Letra más grande">A+</button>
+</header>
+<div id="prog" hidden></div>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:18px 18px 120px}
+.hero{margin:-18px -18px 0;position:relative;background:#22355f}
+.hero img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:top}
+.hoy{background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:18px;margin:-40px 4px 22px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.hoy p{margin:0 0 12px;color:var(--soft);font-size:.86em}
+.big{display:block;width:100%;border:0;border-radius:16px;background:var(--red);color:#fff;padding:16px 18px;font:600 1.05em/1.2 Fredoka,system-ui,sans-serif;text-align:center}
+.big small{display:block;font:400 .72em/1.3 Andika,system-ui,sans-serif;opacity:.9;margin-top:3px}
+h2.sec{font-size:1.25em;color:var(--navy);margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dia{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;text-align:center;line-height:1.15}
+.dia b{display:block;font:600 1.5em/1 Fredoka,system-ui,sans-serif;color:var(--red)}
+.dia span{font-size:.7em;color:var(--soft)}
+.dia.hecho{border-color:var(--gold);background:var(--gold2)}
+.dia.hecho b::after{content:" ✓";font-size:.55em;color:var(--gold)}
+.dia.hoyd{border-color:var(--red)}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;font:600 .95em/1.25 Fredoka,system-ui,sans-serif;color:var(--navy)}
+.item small{display:block;font:400 .78em/1.3 Andika,system-ui,sans-serif;color:var(--soft)}
+.item::after{content:"›";margin-inline-start:auto;font-size:1.4em;color:var(--gold)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-size:.85em}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.pres{color:var(--soft);font-size:.88em;text-align:center;margin:26px 8px 0}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.paso h1{font-size:1.45em;color:var(--red);margin:4px 0 2px}
+.paso .sub{color:var(--soft);font-size:.8em;margin:0 0 14px}
+.paso p{margin:0 0 .85em}
+.ilu{float:right;width:34%;max-width:170px;margin:0 0 8px 12px}
+.ilu.alta{width:24%}
+.rub{display:block;background:var(--gold2);border-radius:14px;padding:12px 14px;margin:14px 0;font-weight:700;color:var(--navy);font-size:.92em}
+.nota{display:block;color:var(--soft);font-size:.82em;font-style:italic}
+.pide{color:var(--red);font-style:italic;font-size:.88em}
+.cuenta{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.cuenta button{width:48px;height:48px;border-radius:50%;border:3px solid var(--gold);background:var(--card);font:600 .85em Fredoka,system-ui,sans-serif;color:var(--soft)}
+.cuenta button.on{background:var(--gold);color:#22355f}
+.cuenta+.nota{margin-bottom:10px}
+.cen{text-align:center;margin:18px 0}
+.cen img{max-width:52%;max-height:240px}
+.corobox{background:var(--gold2);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin:6px 0 18px}
+.corobox h3{font-size:.9em;color:var(--red);margin-bottom:4px}
+.gozo{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:4px;margin:0 0 6px;padding:12px 0 0;border-top:1px dashed var(--line)}
+.gozo>b{font:600 1.2em/1.3 Fredoka,system-ui,sans-serif;color:var(--red)}
+.rep{display:block;margin:8px 0 4px;color:var(--red);font-style:italic;font-weight:700;font-size:.9em}
+.coro{color:var(--red);font-style:italic}
+.bis{color:var(--soft);font-size:.78em;font-style:normal}
+details.canto{border:2px solid var(--line);border-radius:16px;background:var(--card);margin:0 0 10px}
+details.canto summary{list-style:none;padding:14px 16px;font:600 1em/1.2 Fredoka,system-ui,sans-serif;color:var(--navy);display:flex;align-items:center;min-height:52px}
+details.canto summary::-webkit-details-marker{display:none}
+details.canto summary::after{content:"+";margin-inline-start:auto;color:var(--gold);font-size:1.3em}
+details.canto[open] summary::after{content:"−"}
+details.canto .in{padding:0 16px 14px}
+.fin{background:var(--navy);color:var(--bg);border-radius:20px;padding:18px;text-align:center;margin-top:18px}
+.fin h2{font-size:1.2em;margin-bottom:6px}
+.fin .big{background:var(--gold);color:#22355f;margin-top:12px}
+.lect h1{font-size:1.45em;color:var(--red);margin:6px 0 14px}
+.lect h2{font-size:1.1em;color:var(--navy);margin:22px 0 8px}
+.lect p{margin:0 0 .85em}
+.lect figure{margin:4px 0 14px;text-align:center}
+.lect figure img{max-width:70%;border-radius:8px}
+.lect figcaption{font-size:.75em;color:var(--soft);margin-top:4px}
+.cred{font-size:.78em;color:var(--soft);font-style:italic;border-inline-start:4px solid var(--gold);padding-inline-start:10px;margin-bottom:16px}
+dl.glos dt{font:600 .95em/1.2 Fredoka,system-ui,sans-serif;color:var(--red);margin-top:14px}
+dl.glos dd{margin:2px 0 0}
+.biblio{font-size:.8em;padding-inline-start:1.1em}
+.biblio li{margin-bottom:8px;overflow-wrap:anywhere}
+</style>
+
+<style>
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line)}
+#nav[hidden]{display:none}
+#nav button{border:0;border-radius:16px;min-height:56px;font:600 17px/1.15 Fredoka,system-ui,sans-serif}
+#bPrev{flex:0 0 31%;background:var(--card);border:2px solid var(--line)!important;color:var(--navy)}
+#bNext{flex:1;background:var(--red);color:#fff;padding:6px 12px}
+#bNext small{display:block;font:400 13px/1.2 Andika,system-ui,sans-serif;opacity:.9}
+</style>
+<nav id="nav" hidden>
+  <button id="bPrev">‹ Atrás</button>
+  <button id="bNext">Siguiente ›</button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.NOV;
+const $ = s => document.querySelector(s);
+const app = $('#app'), nav = $('#nav'), prog = $('#prog');
+
+// ---------- preferencias (solo en este teléfono)
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('nov-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('nov-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+let fs = store.get('fs', 21), trato = store.get('trato', 'tu'), coroSel = store.get('coro', 0), hechos = store.get('hechos', []);
+const aplicaFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
+aplicaFs();
+$('#bMas').onclick = () => { fs = Math.min(30, fs + 2); aplicaFs(); store.set('fs', fs); };
+$('#bMenos').onclick = () => { fs = Math.max(16, fs - 2); aplicaFs(); store.set('fs', fs); };
+$('#bHome').onclick = () => { location.hash = 'inicio'; };
+
+// ---------- utilidades
+const N = ['primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo','noveno'];
+const P = arr => arr.map(p => '<p>' + p + '</p>').join('');
+const hoyDia = () => { const d = new Date(); return (d.getMonth() === 11 && d.getDate() >= 16 && d.getDate() <= 24) ? d.getDate() - 15 : 0; };
+const altas = ['angel.png','rey-blanco.png','rey-rojo.png','rey-morado.png','pastor.png','pesebre.png','jose.png'];
+const cuenta = (n, etiquetas) => '<div class="cuenta">' + Array.from({length: n}, (_, i) =>
+  `<button aria-pressed="false" aria-label="${etiquetas ? etiquetas[i] : 'Número ' + (i + 1)}">${etiquetas ? etiquetas[i].slice(0, 2) : i + 1}</button>`).join('') + '</div>';
+const oracion = o => P(o[trato]);
+
+// ---------- pasos de cada noche
+const PASOS = [
+  { t: 'Oración para todos los días', html: () =>
+      oracion(D.ora.todos) + `<span class="rub">${D.ora.todos.rubrica}</span>` + cuenta(3) + '<span class="nota">Toca un círculo por cada Gloria al Padre.</span>' },
+  { t: 'Consideración', html: d => {
+      const x = D.dias[d - 1];
+      return `<img class="ilu${altas.includes(x.img) ? ' alta' : ''}" src="img/${x.img}" alt="">` + P(x.p); } },
+  { t: 'Oración a la Santísima Virgen', html: () =>
+      oracion(D.ora.virgen) + `<span class="rub">${D.ora.virgen.rubrica}</span>` + cuenta(9) +
+      `<span class="nota">Toca un círculo por cada Avemaría. ${D.ora.virgen.nota}</span>` +
+      '<div class="cen"><img src="img/maria.png" alt=""></div>' },
+  { t: 'Oración a San José', html: () =>
+      oracion(D.ora.jose) + `<span class="rub">${D.ora.jose.rubrica}</span>` + cuenta(3, ['Padrenuestro','Avemaría','Gloria']) +
+      '<span class="nota">Pa: Padrenuestro · Av: Avemaría · Gl: Gloria.</span><div class="cen"><img src="img/jose.png" alt="" style="max-height:200px"></div>' },
+  { t: 'Gozos', html: () => {
+      const coro = D.coros[coroSel];
+      const rep = coroSel === 0 ? '¡Ven a nuestras almas! ¡Ven, no tardes tanto!' : 'Ven, ven, ven, ven a nuestras almas…';
+      return '<p class="sub" style="margin:0 0 6px">Escojan el coro que van a cantar:</p>' +
+        `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
+        `<div class="corobox"><h3>Todos cantan:</h3><span class="coro">${coro}</span></div>` +
+        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${rep}</span>` : ''}</div></div>`).join(''); } },
+  { t: 'Oración al Niño Jesús', html: () => oracion(D.ora.nino) },
+  { t: 'Villancicos', html: d =>
+      '<p>Ahora a cantar. Toquen el nombre de un villancico para abrir la letra.</p>' + cantosHTML() +
+      `<div class="fin"><h2>¡Terminamos el día ${N[d - 1]}!</h2><div>${d < 9 ? 'Mañana seguimos con el día ' + N[d] + '.' : '¡Feliz Navidad!'}</div>` +
+      `<button class="big" id="bFin">${hechos.includes(d) ? 'Quitar la marca de este día' : 'Marcar el día como rezado'}</button></div>` }
+];
+
+function cantoHTML(c) {
+  let ps = c.p.slice();
+  if (c.id === 'pastores-venid') { const coro = ps[0]; ps = [coro].concat(...ps.slice(1).map(s => [s, coro])); }
+  return P(ps) + (c.nota && c.id !== 'pastores-venid' ? `<span class="nota">${c.nota}</span>` : '');
+}
+function cantosHTML() {
+  return D.cantos.map(c => `<details class="canto" id="c-${c.id}"><summary>${c.titulo}</summary><div class="in">${cantoHTML(c)}</div></details>`).join('');
+}
+
+// ---------- vistas
+function vistaInicio() {
+  const h = hoyDia();
+  const sig = h || (hechos.length ? Math.min(9, Math.max(...hechos) + 1) : 1);
+  const texto = h ? `Hoy, ${h + 15} de diciembre, toca el día ${N[h - 1]}.` :
+    (new Date().getMonth() === 11 && new Date().getDate() < 16 ? 'La novena se reza del 16 al 24 de diciembre.' : 'Pueden rezar cualquier día de la novena.');
+  app.innerHTML =
+    '<div class="hero"><img src="img/portada.jpg" alt="Novena navideña, Colombia"></div>' +
+    `<div class="hoy"><p>${texto}</p><button class="big" data-go="dia-${sig}-1">Rezar el día ${N[sig - 1]}<small>${sig + 15} de diciembre · empieza en la oración para todos los días</small></button></div>` +
+    '<h2 class="sec">Los nueve días</h2><div class="grid">' +
+    D.dias.map((x, i) => `<button class="dia${hechos.includes(i + 1) ? ' hecho' : ''}${h === i + 1 ? ' hoyd' : ''}" data-go="dia-${i + 1}-1" aria-label="Día ${N[i]}, ${x.fecha}"><b>${i + 1}</b><span>${i + 16} dic</span></button>`).join('') +
+    '</div>' + (hechos.length ? '<div class="seg" style="justify-content:center;margin-top:12px"><button id="bBorrar">Quitar las marcas de los días</button></div>' : '') +
+    '<h2 class="sec">Para leer y cantar</h2><div class="list">' +
+    '<button class="item" data-go="villancicos"><span>Villancicos<small>12 cantos con la letra completa</small></span></button>' +
+    '<button class="item" data-go="cronica"><span>Historia de la novena<small>Crónica sobre su origen y evolución</small></span></button>' +
+    '<button class="item" data-go="glosario"><span>Glosario navideño<small>Qué quieren decir las palabras difíciles</small></span></button>' +
+    '</div><h2 class="sec">Cómo leer las oraciones</h2>' +
+    `<div class="seg" id="segTrato"><button aria-pressed="${trato === 'tu'}" data-t="tu">Con «tú» (moderno)</button><button aria-pressed="${trato === 'vos'}" data-t="vos">Con «vos» (tradicional)</button></div>` +
+    '<p class="nota">Ejemplo: «Ayúdanos» o «Ayudadnos». La letra se agranda o se achica con A+ y A− arriba.</p>' +
+    `<p class="pres">${D.presentacion}</p>`;
+  $('#bTitle').textContent = 'Novena de Aguinaldos';
+  nav.hidden = true; prog.hidden = true;
+}
+
+let actual = null;
+function vistaPaso(d, s) {
+  const p = PASOS[s - 1];
+  actual = { d, s };
+  const titulo = s === 2 ? `Día ${N[d - 1]}` : p.t;
+  app.innerHTML = '<article class="paso">' +
+    `<p class="sub">Día ${N[d - 1]} · ${D.dias[d - 1].fecha} · paso ${s} de ${PASOS.length}</p>` +
+    `<h1>${s === 2 ? 'Consideración del día ' + N[d - 1] : p.t}</h1>` + p.html(d) + '</article>';
+  $('#bTitle').textContent = titulo;
+  prog.hidden = false;
+  prog.innerHTML = PASOS.map((_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('');
+  nav.hidden = false;
+  $('#bPrev').innerHTML = s === 1 ? '‹ Inicio' : '‹ Atrás';
+  $('#bNext').innerHTML = s < PASOS.length ? `Siguiente ›<small>${s === 1 ? 'Consideración del día' : PASOS[s].t}</small>` : 'Terminar ›<small>Volver al inicio</small>';
+  store.set('pos', [d, s]);
+}
+
+function vistaLectura(cual) {
+  nav.hidden = true; prog.hidden = true;
+  if (cual === 'villancicos') {
+    app.innerHTML = '<article class="lect"><h1>Villancicos</h1>' + cantosHTML() + '</article>';
+    $('#bTitle').textContent = 'Villancicos';
+  } else if (cual === 'cronica') {
+    app.innerHTML = '<article class="lect"><h1>Crónica sobre el origen y evolución de la Novena de Aguinaldos</h1>' +
+      `<p class="cred">${D.credito}</p>` +
+      D.cronica.map(s => (s.titulo ? `<h2>${s.titulo}</h2>` : '') + s.b.map(b => b.img ?
+        `<figure><img src="img/${b.img}" alt=""><figcaption>${b.cap}</figcaption></figure>` : `<p>${b.p}</p>`).join('')).join('') +
+      '<h2>Bibliografía</h2><ul class="biblio">' + D.biblio.map(b => `<li>${b}</li>`).join('') + '</ul></article>';
+    $('#bTitle').textContent = 'Historia de la novena';
+  } else {
+    app.innerHTML = '<article class="lect"><h1>Glosario navideño</h1>' + P(D.glosIntro) +
+      '<dl class="glos">' + D.glosario.map(g => `<dt>${g.t}</dt><dd>${g.d}</dd>`).join('') + '</dl></article>';
+    $('#bTitle').textContent = 'Glosario navideño';
+  }
+}
+
+// ---------- rutas: #inicio, #dia-3-2, #villancicos, #cronica, #glosario
+function ruta() {
+  const h = location.hash.slice(1) || 'inicio';
+  const m = h.match(/^dia-([1-9])-([1-7])$/);
+  if (m) vistaPaso(+m[1], +m[2]);
+  else if (['villancicos', 'cronica', 'glosario'].includes(h)) vistaLectura(h);
+  else vistaInicio();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', ruta);
+
+function mover(delta) {
+  if (!actual) return;
+  const { d, s } = actual;
+  const n = s + delta;
+  if (n < 1 || n > PASOS.length) { location.hash = 'inicio'; return; }
+  location.hash = `dia-${d}-${n}`;
+}
+$('#bPrev').onclick = () => mover(-1);
+$('#bNext').onclick = () => mover(1);
+
+// ---------- clics dentro del contenido
+app.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { location.hash = go.dataset.go; return; }
+  const bead = e.target.closest('.cuenta button');
+  if (bead) { const on = !bead.classList.contains('on'); bead.classList.toggle('on', on); bead.setAttribute('aria-pressed', on); return; }
+  const c = e.target.closest('#segCoro button');
+  if (c) { coroSel = +c.dataset.c; store.set('coro', coroSel); vistaPaso(actual.d, actual.s); return; }
+  const t = e.target.closest('#segTrato button');
+  if (t) { trato = t.dataset.t; store.set('trato', trato); vistaInicio(); return; }
+  if (e.target.closest('#bFin')) {
+    hechos = hechos.includes(actual.d) ? hechos.filter(x => x !== actual.d) : hechos.concat(actual.d);
+    store.set('hechos', hechos);
+    location.hash = 'inicio';
+    return;
+  }
+  if (e.target.closest('#bBorrar')) { hechos = []; store.set('hechos', hechos); vistaInicio(); }
+});
+
+// ---------- deslizar a los lados para avanzar o retroceder
+let x0 = null, y0 = null;
+document.addEventListener('touchstart', e => { if (nav.hidden) return; const t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+  x0 = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) mover(dx < 0 ? 1 : -1);
+}, { passive: true });
+document.addEventListener('keydown', e => {
+  if (nav.hidden) return;
+  if (e.key === 'ArrowRight') mover(1);
+  if (e.key === 'ArrowLeft') mover(-1);
+});
+
+ruta();
+// Instalable y sin conexión (solo cuando se publica en un sitio propio, como GitHub Pages).
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+</script>
+</body>
+</html>
