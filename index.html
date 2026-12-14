@@ -145,6 +145,10 @@ body.con-musica #app{padding-bottom:250px}
 .musica button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .musica button i{font-style:normal;display:inline-block;min-width:1.1em}
 .musica+.nota{margin-bottom:12px}
+.mini-play{width:34px;height:34px;margin:-4px 8px 0 0;vertical-align:middle;border:2px solid var(--gold);border-radius:50%;background:var(--gold2);color:var(--navy);font-size:12px;padding:0;position:relative}
+.mini-play::after{content:"";position:absolute;inset:-6px}
+.mini-play[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.mini-play i{font-style:normal}
 </style>
 <nav id="nav" hidden>
   <button id="bPrev">‹ Atrás</button>
@@ -205,7 +209,7 @@ const PASOS = [
       return '<p class="sub" style="margin:0 0 6px">Escojan el coro que van a cantar:</p>' +
         `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
         `<div class="corobox"><h3>Todos cantan:</h3>${muestraCoro()}<span class="coro">${coro}</span></div>` +
-        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${rep}</span>` : ''}</div></div>`).join(''); } },
+        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${V.coros[coroSel] ? `<button class="mini-play" data-yt="g:${coroSel}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : ''}${rep}</span>` : ''}</div></div>`).join(''); } },
   { t: 'Oración al Niño Jesús', html: () => oracion(D.ora.nino) },
   { t: 'Villancicos', html: d =>
       '<p>Ahora a cantar. Toquen el nombre de un villancico para abrir la letra.</p>' + cantosHTML() +

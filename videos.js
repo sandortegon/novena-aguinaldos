@@ -33,7 +33,7 @@ window.VIDEOS = {
   },
   // Muestra de cada coro de los gozos (Coro 1 y Coro 2)
   coros: [
-    { v: '2rEpYEE2ptU', ini: 3, de: 'canal Ukelele y Cuatro Venezolano' },
-    { v: 'ePYUyYD9GtU', ini: 3, de: 'canal Ukelele y Cuatro Venezolano' }
+    { v: '2rEpYEE2ptU', ini: 3, fin: 22, de: 'canal Ukelele y Cuatro Venezolano' },
+    { v: 'ePYUyYD9GtU', ini: 3, fin: 26, de: 'canal Ukelele y Cuatro Venezolano' }
   ]
 };
