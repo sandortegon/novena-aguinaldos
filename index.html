@@ -130,13 +130,34 @@ dl.glos dd{margin:2px 0 0}
 #bPrev{flex:0 0 31%;background:var(--card);border:2px solid var(--line)!important;color:var(--navy)}
 #bNext{flex:1;background:var(--red);color:#fff;padding:6px 12px}
 #bNext small{display:block;font:400 13px/1.2 Andika,system-ui,sans-serif;opacity:.9}
+/* música: reproductor de YouTube, visible solo mientras suena */
+#yt{position:fixed;right:10px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:6;width:200px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+#yt.on{display:block}
+body.con-musica #app{padding-bottom:250px}
+#yt.bajo{bottom:calc(12px + env(safe-area-inset-bottom))}
+#yt .cab{display:flex;align-items:center;gap:6px;background:#22355f;color:#fff;padding:4px 4px 4px 10px;font:600 13px/1.2 Fredoka,system-ui,sans-serif}
+#yt .cab span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yt .cab button{width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:16px}
+#yt iframe,#ytFrame{display:block;width:200px;height:200px;border:0}
+#ytMsg{background:#fff1cc;color:#22355f;font:400 13px/1.35 Andika,system-ui,sans-serif;padding:8px 10px}
+.musica{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.musica button{border:2px solid var(--gold);background:var(--gold2);color:var(--navy);border-radius:999px;padding:8px 14px;min-height:44px;font:600 .8em/1.1 Fredoka,system-ui,sans-serif}
+.musica button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.musica button i{font-style:normal;display:inline-block;min-width:1.1em}
+.musica+.nota{margin-bottom:12px}
 </style>
 <nav id="nav" hidden>
   <button id="bPrev">‹ Atrás</button>
   <button id="bNext">Siguiente ›</button>
 </nav>
+<div id="yt" role="region" aria-label="Música">
+  <div class="cab"><span id="ytT"></span><button id="ytX" aria-label="Detener la música">✕</button></div>
+  <div id="ytMsg" hidden></div>
+  <div id="ytFrame"></div>
+</div>
 
 <script src="data.js"></script>
+<script src="videos.js"></script>
 <script>
 {
 const D = window.NOV;
@@ -183,7 +204,7 @@ const PASOS = [
       const rep = coroSel === 0 ? '¡Ven a nuestras almas! ¡Ven, no tardes tanto!' : 'Ven, ven, ven, ven a nuestras almas…';
       return '<p class="sub" style="margin:0 0 6px">Escojan el coro que van a cantar:</p>' +
         `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
-        `<div class="corobox"><h3>Todos cantan:</h3><span class="coro">${coro}</span></div>` +
+        `<div class="corobox"><h3>Todos cantan:</h3>${muestraCoro()}<span class="coro">${coro}</span></div>` +
         D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${rep}</span>` : ''}</div></div>`).join(''); } },
   { t: 'Oración al Niño Jesús', html: () => oracion(D.ora.nino) },
   { t: 'Villancicos', html: d =>
@@ -198,8 +219,107 @@ function cantoHTML(c) {
   return P(ps) + (c.nota && c.id !== 'pastores-venid' ? `<span class="nota">${c.nota}</span>` : '');
 }
 function cantosHTML() {
-  return D.cantos.map(c => `<details class="canto" id="c-${c.id}"><summary>${c.titulo}</summary><div class="in">${cantoHTML(c)}</div></details>`).join('');
+  return D.cantos.map(c => `<details class="canto" id="c-${c.id}"><summary>${c.titulo}</summary><div class="in">${botonesCanto(c)}${cantoHTML(c)}</div></details>`).join('');
 }
+function botonesCanto(c) {
+  const m = V.cantos[c.id];
+  if (!m || !(m.canto || m.pista)) return '';
+  const b = (tipo, txt) => m[tipo] ? `<button data-yt="c:${c.id}:${tipo}" aria-pressed="false"><i>▶</i> ${txt}</button>` : '';
+  const de = [m.canto ? 'con canto: ' + m.canto.de : '', m.pista ? 'pista: ' + m.pista.de : ''].filter(Boolean).join(' · ');
+  return `<div class="musica">${b('canto', 'Con canto')}${b('pista', 'Pista sin voz')}</div><span class="nota">Versiones de YouTube — ${de}.</span>`;
+}
+function muestraCoro() {
+  const m = V.coros[coroSel];
+  if (!m) return '';
+  return `<div class="musica"><button data-yt="g:${coroSel}" aria-pressed="false"><i>▶</i> Escuchar cómo se canta</button></div><span class="nota">Muestra en YouTube — ${m.de}.</span>`;
+}
+
+// ---------- música: reproductor de YouTube dentro de la app
+const V = window.VIDEOS || { cantos: {}, coros: [] };
+const yt = { player: null, api: null, sonando: null, lock: null, item: null };
+const ytBox = $('#yt');
+function cargarAPI() {
+  if (yt.api) return yt.api;
+  yt.api = new Promise((ok, mal) => {
+    if (window.YT && window.YT.Player) return ok();
+    const previo = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (previo) try { previo(); } catch (e) {} ok(); };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { yt.api = null; mal(new Error('red')); };
+    document.head.appendChild(s);
+  });
+  return yt.api;
+}
+function avisoYt(t) {
+  const m = $('#ytMsg');
+  m.innerHTML = t + (yt.item ? ` <a href="https://www.youtube.com/watch?v=${yt.item.v}" target="_blank" rel="noopener">Abrir en YouTube</a>` : '');
+  m.hidden = false;
+}
+function marcarBotones() {
+  document.querySelectorAll('[data-yt]').forEach(b => {
+    const on = b.dataset.yt === yt.sonando;
+    b.setAttribute('aria-pressed', on);
+    const i = b.querySelector('i'); if (i) i.textContent = on ? '■' : '▶';
+  });
+}
+function ubicarYt() { ytBox.classList.toggle('bajo', nav.hidden); }
+async function pedirPantalla() {
+  try { if ('wakeLock' in navigator && !yt.lock) { yt.lock = await navigator.wakeLock.request('screen'); yt.lock.addEventListener('release', () => { yt.lock = null; }); } } catch (e) {}
+}
+function soltarPantalla() { try { if (yt.lock) yt.lock.release(); } catch (e) {} yt.lock = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && yt.sonando) pedirPantalla(); });
+function pararVideo() {
+  try { if (yt.player && yt.player.stopVideo) yt.player.stopVideo(); } catch (e) {}
+  yt.sonando = null; yt.item = null;
+  ytBox.classList.remove('on');
+  document.body.classList.remove('con-musica');
+  soltarPantalla();
+  marcarBotones();
+}
+function tocarVideo(clave) {
+  if (yt.sonando === clave) { pararVideo(); return; }
+  let item, titulo;
+  if (clave[0] === 'c') {
+    const [, id, tipo] = clave.split(':');
+    item = V.cantos[id] && V.cantos[id][tipo];
+    const c = D.cantos.find(x => x.id === id);
+    titulo = (c ? c.titulo : '') + (tipo === 'pista' ? ' · pista' : '');
+  } else {
+    const n = +clave.split(':')[1];
+    item = V.coros[n]; titulo = 'Coro ' + (n + 1) + ' de los gozos';
+  }
+  if (!item) return;
+  yt.sonando = clave; yt.item = item;
+  $('#ytT').textContent = titulo;
+  $('#ytMsg').hidden = true;
+  ubicarYt();
+  ytBox.classList.add('on');
+  document.body.classList.add('con-musica');
+  marcarBotones();
+  pedirPantalla();
+  cargarAPI().then(() => {
+    if (yt.sonando !== clave) return;
+    const desde = item.ini || 0;
+    if (yt.player && yt.player.loadVideoById) {
+      const o = { videoId: item.v, startSeconds: desde };
+      if (item.fin) o.endSeconds = item.fin;
+      yt.player.loadVideoById(o);
+      return;
+    }
+    const vars = { autoplay: 1, playsinline: 1, rel: 0, start: desde };
+    if (item.fin) vars.end = item.fin;
+    yt.player = new YT.Player('ytFrame', {
+      width: 200, height: 200, videoId: item.v, host: 'https://www.youtube-nocookie.com', playerVars: vars,
+      events: {
+        onReady: e => { if (yt.sonando) e.target.playVideo(); else e.target.stopVideo(); },
+        onStateChange: e => { if (e.data === 0 && yt.sonando) pararVideo(); },
+        onError: () => avisoYt('Este video no se pudo reproducir aquí.')
+      }
+    });
+  }).catch(() => avisoYt('Para la música se necesita internet.'));
+}
+$('#ytX').onclick = pararVideo;
 
 // ---------- instalar como app
 let promptInst = null, verPasos = false;
@@ -285,11 +405,14 @@ function vistaLectura(cual) {
 // ---------- rutas: #inicio, #dia-3-2, #villancicos, #cronica, #glosario
 function ruta() {
   const h = location.hash.slice(1) || 'inicio';
+  // La música sigue solo si se pasa a otra pantalla de villancicos; la muestra del coro se detiene siempre.
+  if (yt.sonando && !(yt.sonando[0] === 'c' && (/^dia-[1-9]-7$/.test(h) || h === 'villancicos'))) pararVideo();
   const m = h.match(/^dia-([1-9])-([1-7])$/);
   if (m) vistaPaso(+m[1], +m[2]);
   else if (['villancicos', 'cronica', 'glosario'].includes(h)) vistaLectura(h);
   else vistaInicio();
   window.scrollTo(0, 0);
+  ubicarYt(); marcarBotones();
 }
 window.addEventListener('hashchange', ruta);
 
@@ -309,8 +432,10 @@ app.addEventListener('click', e => {
   if (go) { location.hash = go.dataset.go; return; }
   const bead = e.target.closest('.cuenta button');
   if (bead) { const on = !bead.classList.contains('on'); bead.classList.toggle('on', on); bead.setAttribute('aria-pressed', on); return; }
+  const y = e.target.closest('[data-yt]');
+  if (y) { tocarVideo(y.dataset.yt); return; }
   const c = e.target.closest('#segCoro button');
-  if (c) { coroSel = +c.dataset.c; store.set('coro', coroSel); vistaPaso(actual.d, actual.s); return; }
+  if (c) { if (yt.sonando && yt.sonando[0] === 'g') pararVideo(); coroSel = +c.dataset.c; store.set('coro', coroSel); vistaPaso(actual.d, actual.s); marcarBotones(); return; }
   const t = e.target.closest('#segTrato button');
   if (t) { trato = t.dataset.t; store.set('trato', trato); vistaInicio(); return; }
   if (e.target.closest('#bFin')) {

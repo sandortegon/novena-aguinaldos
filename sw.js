@@ -1,7 +1,7 @@
 // Novena de Aguinaldos: funciona sin internet.
 // Al cambiar cualquier archivo, sube el número de VERSION para que todos reciban la actualización.
-const VERSION = 'novena-v2';
-const ARCHIVOS = ["./", "index.html", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/angel.png", "img/bertilda.jpg", "img/camello.png", "img/cometa.png", "img/estrella.png", "img/jose.png", "img/larrea.jpg", "img/maria.png", "img/novena1784.jpg", "img/ovejas.png", "img/pastor.png", "img/pesebre.png", "img/portada.jpg", "img/rey-blanco.png", "img/rey-morado.png", "img/rey-rojo.png"];
+const VERSION = 'novena-v3';
+const ARCHIVOS = ["./", "index.html", "data.js", "videos.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/angel.png", "img/bertilda.jpg", "img/camello.png", "img/cometa.png", "img/estrella.png", "img/jose.png", "img/larrea.jpg", "img/maria.png", "img/novena1784.jpg", "img/ovejas.png", "img/pastor.png", "img/pesebre.png", "img/portada.jpg", "img/rey-blanco.png", "img/rey-morado.png", "img/rey-rojo.png"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
