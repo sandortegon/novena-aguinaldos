@@ -229,13 +229,19 @@ function botonesCanto(c) {
   const m = V.cantos[c.id];
   if (!m || !(m.canto || m.pista)) return '';
   const b = (tipo, txt) => m[tipo] ? `<button data-yt="c:${c.id}:${tipo}" aria-pressed="false"><i>▶</i> ${txt}</button>` : '';
-  const de = [m.canto ? 'con canto: ' + m.canto.de : '', m.pista ? 'pista: ' + m.pista.de : ''].filter(Boolean).join(' · ');
-  return `<div class="musica">${b('canto', 'Con canto')}${b('pista', 'Pista sin voz')}</div><span class="nota">Versiones de YouTube — ${de}.</span>`;
+  return `<div class="musica">${b('canto', 'Con canto')}${b('pista', 'Pista sin voz')}</div>`;
 }
 function muestraCoro() {
   const m = V.coros[coroSel];
   if (!m) return '';
-  return `<div class="musica"><button data-yt="g:${coroSel}" aria-pressed="false"><i>▶</i> Escuchar cómo se canta</button></div><span class="nota">Muestra en YouTube — ${m.de}.</span>`;
+  return `<div class="musica"><button data-yt="g:${coroSel}" aria-pressed="false"><i>▶</i> Escuchar cómo se canta</button></div>`;
+}
+function creditosMusica() {
+  const yt = v => `https://www.youtube.com/watch?v=${v}`;
+  const fila = (t, x) => x ? `<li>${t}: <a href="${yt(x.v)}" target="_blank" rel="noopener">${x.de}</a></li>` : '';
+  const gozos = V.coros.map((x, i) => fila('Gozos, coro ' + (i + 1) + (i ? ' («Ven, ven, ven»)' : ' («Dulce Jesús mío»)'), x)).join('');
+  const cantos = D.cantos.map(c => { const m = V.cantos[c.id]; return m ? fila(c.titulo + ', con canto', m.canto) + fila(c.titulo + ', pista', m.pista) : ''; }).join('');
+  return `<details class="canto"><summary>Créditos de la música</summary><div class="in"><p class="nota">La música suena desde YouTube; cada versión pertenece a sus intérpretes y sellos.</p><ul class="biblio">${gozos}${cantos}</ul></div></details>`;
 }
 
 // ---------- música: reproductor de YouTube dentro de la app
@@ -390,7 +396,7 @@ function vistaPaso(d, s) {
 function vistaLectura(cual) {
   nav.hidden = true; prog.hidden = true;
   if (cual === 'villancicos') {
-    app.innerHTML = '<article class="lect"><h1>Villancicos</h1>' + cantosHTML() + '</article>';
+    app.innerHTML = '<article class="lect"><h1>Villancicos</h1>' + cantosHTML() + creditosMusica() + '</article>';
     $('#bTitle').textContent = 'Villancicos';
   } else if (cual === 'cronica') {
     app.innerHTML = '<article class="lect"><h1>Crónica sobre el origen y evolución de la Novena de Aguinaldos</h1>' +
