@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba de música · Novena de Aguinaldos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf8;--card:#fff;--ink:#1d2740;--soft:#55607a;--navy:#22355f;--red:#b3202a;--gold:#e3a21a;--gold2:#fff1cc;--line:#e7e2d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1830;--card:#17223f;--ink:#f3eee2;--soft:#b9c0d4;--navy:#9db4ff;--red:#ff7a7f;--gold:#f2b632;--gold2:#2b2a24;--line:#2b3757;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 Andika,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 120px}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+h1{font-size:1.5em;color:var(--red)}
+.nota{color:var(--soft);font-size:.85em}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+.card h2{font-size:1.2em;color:var(--navy);margin-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-size:.85em}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.fila{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.fila label{font-size:.85em;color:var(--soft);min-width:5.5em}
+.mini{min-width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 1.1em Fredoka,system-ui,sans-serif}
+.val{min-width:5em;text-align:center;font-weight:700}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--red);color:#fff;padding:14px;font:600 1.05em Fredoka,system-ui,sans-serif;margin-top:8px}
+.play[disabled]{opacity:.7}
+input[type=range]{flex:1;accent-color:var(--red)}
+#barra{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center}
+#barra.on{display:flex}
+#barra .t{flex:1;font:600 .9em Fredoka,system-ui,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#barra button{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:1.1em}
+#barra input{max-width:40%}
+</style>
+</head>
+<body>
+<main>
+<h1>Prueba de música</h1>
+<p class="nota">Página de prueba (no aparece en la novena todavía). Cada pista se genera en el teléfono la primera vez —tarda unos segundos— y luego queda guardada.</p>
+<div id="lista"></div>
+</main>
+<div id="barra" role="region" aria-label="Reproductor">
+  <button id="bPausa" aria-label="Pausa">❚❚</button>
+  <div class="t" id="bTit"></div>
+  <input type="range" id="bPos" min="0" max="1000" value="0" aria-label="Posición">
+  <button id="bParar" aria-label="Detener">■</button>
+</div>
+<script src="melodias.js"></script>
+<script src="reproductor.js"></script>
+<script>
+const NOMBRES = { 'tutaina': 'Tutaina', 'los-peces-en-el-rio': 'Los peces en el río', 'noche-de-paz': 'Noche de paz' };
+const MODOS = [['coro', 'Coro (aah)'], ['melodia', 'Melodía'], ['acomp', 'Solo acompañamiento']];
+const TONOS = ['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'];
+const PC = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+const cfg = {};
+const $ = s => document.querySelector(s);
+function tono(id) {
+  const m = MELODIAS[id], k = m.K, menor = k.endsWith('m');
+  let pc = PC[k[0]] + (k[1] === '#' ? 1 : k[1] === 'b' ? -1 : 0);
+  pc = ((pc + (m.tr || 0) + cfg[id].transponer) % 12 + 12) % 12;
+  return TONOS[pc] + (menor ? ' menor' : ' mayor');
+}
+function pintar() {
+  $('#lista').innerHTML = Object.keys(MELODIAS).map(id => {
+    const c = cfg[id] || (cfg[id] = { modo: 'coro', transponer: 0, velocidad: 1 });
+    const est = Reproductor.estado(), esta = est.actual && est.actual.id === id;
+    const lbl = esta && est.cargando ? '⏳ Preparando…' : esta && est.sonando ? '❚❚ Pausar' : '▶ Tocar';
+    return `<section class="card" data-id="${id}">
+      <h2>${NOMBRES[id] || id}</h2>
+      <div class="seg" role="group" aria-label="Qué suena">${MODOS.map(([v, t]) => `<button data-modo="${v}" aria-pressed="${c.modo === v}">${t}</button>`).join('')}</div>
+      <div class="fila"><label>Tono</label><button class="mini" data-tr="-1" aria-label="Bajar tono">−</button><span class="val">${tono(id)}</span><button class="mini" data-tr="1" aria-label="Subir tono">+</button></div>
+      <div class="fila"><label>Velocidad</label><button class="mini" data-vel="-0.05" aria-label="Más lento">−</button><span class="val">${Math.round(c.velocidad * 100)} %</span><button class="mini" data-vel="0.05" aria-label="Más rápido">+</button></div>
+      <button class="play" data-play ${esta && est.cargando ? 'disabled' : ''}>${lbl}</button>
+      ${esta && est.actual.error ? `<p class="nota">Error: ${est.actual.error}</p>` : ''}
+    </section>`;
+  }).join('');
+}
+document.addEventListener('click', e => {
+  const sec = e.target.closest('[data-id]'); if (!sec) return;
+  const id = sec.dataset.id, c = cfg[id], b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.modo) c.modo = b.dataset.modo;
+  if (b.dataset.tr) c.transponer = Math.max(-6, Math.min(6, c.transponer + +b.dataset.tr));
+  if (b.dataset.vel) c.velocidad = Math.max(0.7, Math.min(1.3, +(c.velocidad + +b.dataset.vel).toFixed(2)));
+  if ('play' in b.dataset) Reproductor.tocar({ id, modo: c.modo, transponer: c.transponer, velocidad: c.velocidad, titulo: NOMBRES[id] });
+  pintar();
+});
+let arrastrando = false;
+$('#bPos').addEventListener('input', () => { arrastrando = true; });
+$('#bPos').addEventListener('change', e => { const s = Reproductor.estado(); Reproductor.buscar(e.target.value / 1000 * s.dur); arrastrando = false; });
+$('#bPausa').onclick = () => { const a = Reproductor.audio; a.paused ? a.play() : a.pause(); };
+$('#bParar').onclick = () => Reproductor.parar();
+let ultimo = '';
+Reproductor.alCambiar(s => {
+  const barra = $('#barra');
+  barra.classList.toggle('on', !!s.actual);
+  if (s.actual) {
+    $('#bTit').textContent = (s.cargando ? 'Preparando… ' : '') + (NOMBRES[s.actual.id] || '') + ' · ' + MODOS.find(m => m[0] === s.actual.modo)[1];
+    $('#bPausa').textContent = s.sonando ? '❚❚' : '▶';
+    if (!arrastrando && s.dur) $('#bPos').value = Math.round(s.t / s.dur * 1000);
+  }
+  const firma = [s.actual && s.actual.clave, s.cargando, s.sonando, s.actual && s.actual.error].join();
+  if (firma !== ultimo) { ultimo = firma; pintar(); }
+});
+pintar();
+</script>
+</body>
+</html>
