@@ -33,7 +33,7 @@ window.VIDEOS = {
   },
   // Muestra de cada coro de los gozos (Coro 1 y Coro 2)
   coros: [
-    { v: 'FedA9fdjwy4', ini: 0, fin: 40, de: 'Los Niños Cantores de Navidad' },
-    { v: 'EUYRy5_lMLw', ini: 0, fin: 40, de: 'Coral Salesiana' }
+    { v: '2rEpYEE2ptU', ini: 3, de: 'canal Ukelele y Cuatro Venezolano' },
+    { v: 'ePYUyYD9GtU', ini: 3, de: 'canal Ukelele y Cuatro Venezolano' }
   ]
 };
