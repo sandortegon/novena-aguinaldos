@@ -433,7 +433,8 @@ window.NOV={
 "López, Ásbel. Artículo sobre la Novena de Aguinaldos, diario <em>El Tiempo</em> (Bogotá).",
 "Jaramillo Caro, Andrea. Artículo sobre la Novena de Aguinaldos, diario <em>El Espectador</em> (Bogotá).",
 "«Inspirada en melodías ecuatorianas Berthilda Samper Acosta en la soledad de su convento creó la novena de aguinaldos que lleva un siglo rezándose». <em>Las2orillas</em>. <a href=\"https://www.las2orillas.co/?p=182711\">https://www.las2orillas.co/?p=182711</a>",
-"«Bertilda Samper Acosta». <em>Wikipedia</em> (consultado para las fechas de nacimiento y muerte). <a href=\"https://en.wikipedia.org/wiki/Bertilda_Samper_Acosta\">https://en.wikipedia.org/wiki/Bertilda_Samper_Acosta</a>"
+"«Bertilda Samper Acosta». <em>Wikipedia</em> (consultado para las fechas de nacimiento y muerte). <a href=\"https://en.wikipedia.org/wiki/Bertilda_Samper_Acosta\">https://en.wikipedia.org/wiki/Bertilda_Samper_Acosta</a>",
+"Textos del Evangelio: <em>Reina-Valera 1909</em>, edición Sonido de Vida (RV-SDV), por Adrián Zax, CC BY 4.0. <a href=\"https://sonidodevida.com\">https://sonidodevida.com</a>; Lc 1,28 y 1,38: <em>La Sagrada Biblia</em>, traducción de Félix Torres Amat (1825), dominio público."
 ],
 "glosIntro": [
 "Muchas de las palabras, expresiones, frases y nombres que hacen parte de la novena de fray Fernando y de la madre María Ignacia son inusuales, desconocidas o poco utilizadas en la vida cotidiana. Por tanto, junto con otros elementos de la Navidad no necesariamente ligados a la tradición católica, pero presentes en todos los diciembres, se incluyen en este listado para facilitar su comprensión."

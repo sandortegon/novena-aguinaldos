@@ -145,6 +145,9 @@ body.con-musica #app{padding-bottom:250px}
 .musica button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .musica button i{font-style:normal;display:inline-block;min-width:1.1em}
 .musica+.nota{margin-bottom:12px}
+.cita{font:600 .85em/1.3 Fredoka,system-ui,sans-serif;color:var(--red);margin:0 0 10px;text-transform:uppercase;letter-spacing:.02em}
+.ev sup{font:700 .6em Fredoka,system-ui,sans-serif;color:var(--gold);margin-right:2px}
+.resp{margin-top:14px}
 .mini-play{width:34px;height:34px;margin:-4px 8px 0 0;vertical-align:middle;border:2px solid var(--gold);border-radius:50%;background:var(--gold2);color:var(--navy);font-size:12px;padding:0;position:relative}
 .mini-play::after{content:"";position:absolute;inset:-6px}
 .mini-play[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
@@ -162,6 +165,7 @@ body.con-musica #app{padding-bottom:250px}
 
 <script src="data.js"></script>
 <script src="videos.js"></script>
+<script src="lecturas.js"></script>
 <script>
 {
 const D = window.NOV;
@@ -189,10 +193,43 @@ const cuenta = (n, etiquetas) => '<div class="cuenta">' + Array.from({length: n}
   `<button aria-pressed="false" aria-label="${etiquetas ? etiquetas[i] : 'Número ' + (i + 1)}">${etiquetas ? etiquetas[i].slice(0, 2) : i + 1}</button>`).join('') + '</div>';
 const oracion = o => P(o[trato]);
 
+// ---------- Evangelio del día (calendario litúrgico: 17-24 dic fijos; 16 dic según el día de la semana)
+function lecturaDe(d) {
+  const hoy = new Date();
+  const anio = hoy.getMonth() === 0 ? hoy.getFullYear() - 1 : hoy.getFullYear();
+  const fecha = new Date(anio, 11, 15 + d), dow = fecha.getDay();
+  const ciclo = 'ABC'[anio % 3];
+  const SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  if (d === 1) {
+    const k = dow === 0 ? 'dom3-' + ciclo : ['', 'l-lun', 'l-mar', 'l-mie', 'l-jue', 'l-vie', 'l-sab'][dow];
+    return { k, nota: `En ${anio} el 16 de diciembre es ${SEM[dow]}${dow === 0 ? ' (tercer domingo de Adviento, ciclo ' + ciclo + ')' : ''}: por eso se lee este Evangelio.` };
+  }
+  if (dow === 0) {
+    if (d === 2) return { k: 'dom3-' + ciclo, nota: `En ${anio} el 17 de diciembre es domingo: se lee el Evangelio del tercer domingo de Adviento (ciclo ${ciclo}).` };
+    return { k: { A: 'd3', B: 'd5', C: 'd6' }[ciclo], nota: `En ${anio} el ${15 + d} de diciembre es domingo: se lee el Evangelio del cuarto domingo de Adviento (ciclo ${ciclo}).` };
+  }
+  return { k: 'd' + d, nota: '' };
+}
+function lecturaHTML(d) {
+  const L = window.LECT; if (!L) return '';
+  const { k, nota } = lecturaDe(d), x = L[k];
+  const v = x.v.map(([n, t]) => `<sup>${n}</sup>${t}`);
+  const par = []; for (let i = 0; i < v.length; i += 5) par.push(v.slice(i, i + 5).join(' '));
+  if (par.length > 1 && x.v.length % 5 > 0 && x.v.length % 5 < 3) { const u = par.pop(); par[par.length - 1] += ' ' + u; }
+  return `<p class="sub">Lectura del santo Evangelio según san ${x.evangelista}</p>` +
+    `<p class="cita">${x.cita} · ${x.titulo}</p>` +
+    (nota ? `<span class="nota">${nota}</span>` : '') +
+    (k === 'd2' ? '<span class="nota">Es la lista de los antepasados de Jesús. Se puede leer completa o empezar en el versículo 16.</span>' : '') +
+    `<div class="ev">${par.map(p => `<p>${p}</p>`).join('')}</div>` +
+    '<p class="resp"><i>Palabra del Señor.</i> — <b>Gloria a ti, Señor Jesús.</b></p>' +
+    `<span class="nota">Texto: Reina-Valera 1909, edición <a href="https://sonidodevida.com" target="_blank" rel="noopener">Sonido de Vida</a> (CC BY 4.0)${x.ta.length ? '; versículos ' + x.ta.join(' y ') + ': Torres Amat (1825)' : ''}.</span>`;
+}
+
 // ---------- pasos de cada noche
 const PASOS = [
   { t: 'Oración para todos los días', html: () =>
       oracion(D.ora.todos) + `<span class="rub">${D.ora.todos.rubrica}</span>` + cuenta(3) + '<span class="nota">Toca un círculo por cada Gloria al Padre.</span>' },
+  { t: 'Evangelio del día', html: d => lecturaHTML(d) },
   { t: 'Consideración', html: d => {
       const x = D.dias[d - 1];
       return `<img class="ilu${altas.includes(x.img) ? ' alta' : ''}" src="img/${x.img}" alt="">` + P(x.p); } },
@@ -380,16 +417,16 @@ let actual = null;
 function vistaPaso(d, s) {
   const p = PASOS[s - 1];
   actual = { d, s };
-  const titulo = s === 2 ? `Día ${N[d - 1]}` : p.t;
+  const titulo = s === 3 ? `Día ${N[d - 1]}` : p.t;
   app.innerHTML = '<article class="paso">' +
     `<p class="sub">Día ${N[d - 1]} · ${D.dias[d - 1].fecha} · paso ${s} de ${PASOS.length}</p>` +
-    `<h1>${s === 2 ? 'Consideración del día ' + N[d - 1] : p.t}</h1>` + p.html(d) + '</article>';
+    `<h1>${s === 3 ? 'Consideración del día ' + N[d - 1] : p.t}</h1>` + p.html(d) + '</article>';
   $('#bTitle').textContent = titulo;
   prog.hidden = false;
   prog.innerHTML = PASOS.map((_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('');
   nav.hidden = false;
   $('#bPrev').innerHTML = s === 1 ? '‹ Inicio' : '‹ Atrás';
-  $('#bNext').innerHTML = s < PASOS.length ? `Siguiente ›<small>${s === 1 ? 'Consideración del día' : PASOS[s].t}</small>` : 'Terminar ›<small>Volver al inicio</small>';
+  $('#bNext').innerHTML = s < PASOS.length ? `Siguiente ›<small>${s === 2 ? 'Consideración del día' : PASOS[s].t}</small>` : 'Terminar ›<small>Volver al inicio</small>';
   store.set('pos', [d, s]);
 }
 
@@ -416,8 +453,8 @@ function vistaLectura(cual) {
 function ruta() {
   const h = location.hash.slice(1) || 'inicio';
   // La música sigue solo si se pasa a otra pantalla de villancicos; la muestra del coro se detiene siempre.
-  if (yt.sonando && !(yt.sonando[0] === 'c' && (/^dia-[1-9]-7$/.test(h) || h === 'villancicos'))) pararVideo();
-  const m = h.match(/^dia-([1-9])-([1-7])$/);
+  if (yt.sonando && !(yt.sonando[0] === 'c' && (/^dia-[1-9]-8$/.test(h) || h === 'villancicos'))) pararVideo();
+  const m = h.match(/^dia-([1-9])-([1-8])$/);
   if (m) vistaPaso(+m[1], +m[2]);
   else if (['villancicos', 'cronica', 'glosario'].includes(h)) vistaLectura(h);
   else vistaInicio();
