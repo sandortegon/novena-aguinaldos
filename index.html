@@ -145,6 +145,16 @@ body.con-musica #app{padding-bottom:250px}
 .musica button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .musica button i{font-style:normal;display:inline-block;min-width:1.1em}
 .musica+.nota{margin-bottom:12px}
+.evopc{border:2px solid var(--gold);background:var(--gold2);border-radius:16px;margin:0 0 18px;overflow:hidden}
+.evopc>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;font-size:.82em;line-height:1.35;color:var(--ink)}
+.evopc>summary::-webkit-details-marker{display:none}
+.evopc>summary b{display:block;margin-top:4px;font:600 1.05em/1.2 Fredoka,system-ui,sans-serif;color:var(--navy)}
+.evopc[open]>summary b{display:none}
+.evico{flex:0 0 1.5em;width:1.5em;font-size:1.6em;line-height:1;text-align:center;overflow:hidden}
+.evin{background:var(--card);padding:6px 16px 14px;border-top:2px solid var(--gold)}
+.evsig{font:600 .85em Fredoka,system-ui,sans-serif;color:var(--navy);margin:12px 0 0}
+.info{margin-top:10px}
+.info>summary{font-size:.75em;color:var(--soft);cursor:pointer}
 .cita{font:600 .85em/1.3 Fredoka,system-ui,sans-serif;color:var(--red);margin:0 0 10px;text-transform:uppercase;letter-spacing:.02em}
 .ev sup{font:700 .6em Fredoka,system-ui,sans-serif;color:var(--gold);margin-right:2px}
 .resp{margin-top:14px}
@@ -216,23 +226,23 @@ function lecturaHTML(d) {
   const v = x.v.map(([n, t]) => `<sup>${n}</sup>${t}`);
   const par = []; for (let i = 0; i < v.length; i += 5) par.push(v.slice(i, i + 5).join(' '));
   if (par.length > 1 && x.v.length % 5 > 0 && x.v.length % 5 < 3) { const u = par.pop(); par[par.length - 1] += ' ' + u; }
-  return `<p class="sub">Lectura del santo Evangelio según san ${x.evangelista}</p>` +
-    `<p class="cita">${x.cita} · ${x.titulo}</p>` +
-    (nota ? `<span class="nota">${nota}</span>` : '') +
-    (k === 'd2' ? '<span class="nota">Es la lista de los antepasados de Jesús. Se puede leer completa o empezar en el versículo 16.</span>' : '') +
+  return `<details class="evopc"><summary><span class="evico" aria-hidden="true">📖</span><span>En algunas novenas, antes de la consideración se lee el Evangelio del día.<b>Toca aquí si quieres leerlo</b></span></summary><div class="evin">` +
+    `<p class="sub">Lectura del santo Evangelio según san ${x.evangelista}</p>` +
+    `<p class="cita">${x.titulo}</p>` +
+    (k === 'd2' ? '<span class="nota">Es la lista de los antepasados de Jesús: se puede empezar en el número 16.</span>' : '') +
     `<div class="ev">${par.map(p => `<p>${p}</p>`).join('')}</div>` +
     '<p class="resp"><i>Palabra del Señor.</i> — <b>Gloria a ti, Señor Jesús.</b></p>' +
-    `<span class="nota">Texto: Reina-Valera 1909, edición <a href="https://sonidodevida.com" target="_blank" rel="noopener">Sonido de Vida</a> (CC BY 4.0)${x.ta.length ? '; versículos ' + x.ta.join(' y ') + ': Torres Amat (1825)' : ''}.</span>`;
+    `<details class="info"><summary>Más información</summary><span class="nota">${x.cita}. ${nota ? nota + ' ' : ''}Texto: Reina-Valera 1909, edición <a href="https://sonidodevida.com" target="_blank" rel="noopener">Sonido de Vida</a> (CC BY 4.0)${x.ta.length ? '; versículos ' + x.ta.join(' y ') + ': Torres Amat (1825)' : ''}.</span></details>` +
+    '<p class="evsig">Ahora sigue la consideración ↓</p></div></details>';
 }
 
 // ---------- pasos de cada noche
 const PASOS = [
   { t: 'Oración para todos los días', html: () =>
       oracion(D.ora.todos) + `<span class="rub">${D.ora.todos.rubrica}</span>` + cuenta(3) + '<span class="nota">Toca un círculo por cada Gloria al Padre.</span>' },
-  { t: 'Evangelio del día', html: d => lecturaHTML(d) },
   { t: 'Consideración', html: d => {
       const x = D.dias[d - 1];
-      return `<img class="ilu${altas.includes(x.img) ? ' alta' : ''}" src="img/${x.img}" alt="">` + P(x.p); } },
+      return lecturaHTML(d) + `<img class="ilu${altas.includes(x.img) ? ' alta' : ''}" src="img/${x.img}" alt="">` + P(x.p); } },
   { t: 'Oración a la Santísima Virgen', html: () =>
       oracion(D.ora.virgen) + `<span class="rub">${D.ora.virgen.rubrica}</span>` + cuenta(9) +
       `<span class="nota">Toca un círculo por cada Avemaría. ${D.ora.virgen.nota}</span>` +
@@ -417,16 +427,16 @@ let actual = null;
 function vistaPaso(d, s) {
   const p = PASOS[s - 1];
   actual = { d, s };
-  const titulo = s === 3 ? `Día ${N[d - 1]}` : p.t;
+  const titulo = s === 2 ? `Día ${N[d - 1]}` : p.t;
   app.innerHTML = '<article class="paso">' +
     `<p class="sub">Día ${N[d - 1]} · ${D.dias[d - 1].fecha} · paso ${s} de ${PASOS.length}</p>` +
-    `<h1>${s === 3 ? 'Consideración del día ' + N[d - 1] : p.t}</h1>` + p.html(d) + '</article>';
+    `<h1>${s === 2 ? 'Consideración del día ' + N[d - 1] : p.t}</h1>` + p.html(d) + '</article>';
   $('#bTitle').textContent = titulo;
   prog.hidden = false;
   prog.innerHTML = PASOS.map((_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('');
   nav.hidden = false;
   $('#bPrev').innerHTML = s === 1 ? '‹ Inicio' : '‹ Atrás';
-  $('#bNext').innerHTML = s < PASOS.length ? `Siguiente ›<small>${s === 2 ? 'Consideración del día' : PASOS[s].t}</small>` : 'Terminar ›<small>Volver al inicio</small>';
+  $('#bNext').innerHTML = s < PASOS.length ? `Siguiente ›<small>${s === 1 ? 'Consideración del día' : PASOS[s].t}</small>` : 'Terminar ›<small>Volver al inicio</small>';
   store.set('pos', [d, s]);
 }
 
@@ -453,8 +463,8 @@ function vistaLectura(cual) {
 function ruta() {
   const h = location.hash.slice(1) || 'inicio';
   // La música sigue solo si se pasa a otra pantalla de villancicos; la muestra del coro se detiene siempre.
-  if (yt.sonando && !(yt.sonando[0] === 'c' && (/^dia-[1-9]-8$/.test(h) || h === 'villancicos'))) pararVideo();
-  const m = h.match(/^dia-([1-9])-([1-8])$/);
+  if (yt.sonando && !(yt.sonando[0] === 'c' && (/^dia-[1-9]-7$/.test(h) || h === 'villancicos'))) pararVideo();
+  const m = h.match(/^dia-([1-9])-([1-7])$/);
   if (m) vistaPaso(+m[1], +m[2]);
   else if (['villancicos', 'cronica', 'glosario'].includes(h)) vistaLectura(h);
   else vistaInicio();
