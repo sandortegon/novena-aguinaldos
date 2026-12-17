@@ -189,7 +189,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('nov-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('nov-' + k, JSON.stringify(v)); } catch (e) {} }
 };
-let fs = store.get('fs', 21), trato = store.get('trato', 'vos'), coroSel = store.get('coro', 0), hechos = store.get('hechos', []);
+let fs = store.get('fs', 21), trato = store.get('trato', 'vos'), coroSel = store.get('coroN', 0), hechos = store.get('hechos', []);
 const aplicaFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
 aplicaFs();
 $('#bMas').onclick = () => { fs = Math.min(30, fs + 2); aplicaFs(); store.set('fs', fs); };
@@ -254,9 +254,9 @@ const PASOS = [
       '<span class="nota">Pa: Padrenuestro · Av: Avemaría · Gl: Gloria.</span><div class="cen"><img src="img/jose.png" alt="" style="max-height:200px"></div>' },
   { t: 'Gozos', html: () => {
       const coro = D.coros[coroSel];
-      const rep = coroSel === 0 ? '¡Ven a nuestras almas! ¡Ven, no tardes tanto!' : 'Ven, ven, ven, ven a nuestras almas…';
+      const rep = coroSel === 1 ? '¡Ven a nuestras almas! ¡Ven, no tardes tanto!' : 'Ven, ven, ven, ven a nuestras almas…';
       const play0 = versCoro().length ? `<button class="mini-play" data-yt="g:${coroSel}:${verSel()}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : '';
-      const gozo0 = `<div class="gozo"><b>0</b><div>¡Dulce Jesús mío,<br>mi Niño adorado!<br>¡Ven a nuestras almas!<br>¡Ven, no tardes tanto!<span class="rep">${play0}${coroSel === 0 ? 'Todos cantan el coro' : rep}</span></div></div>`;
+      const gozo0 = `<div class="gozo"><b>0</b><div>¡Dulce Jesús mío,<br>mi Niño adorado!<br>¡Ven a nuestras almas!<br>¡Ven, no tardes tanto!<span class="rep">${play0}${coroSel === 1 ? 'Todos cantan el coro' : rep}</span></div></div>`;
       return '<p class="sub" style="margin:0 0 6px">Escojan el coro que van a cantar:</p>' +
         `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
         `<div class="corobox"><h3>Todos cantan:</h3>${muestraCoro()}<span class="coro">${coro}</span></div>` +
@@ -284,7 +284,7 @@ function botonesCanto(c) {
   return `<div class="musica">${b('canto', 'Con canto')}${b('pista', 'Pista sin voz')}</div>`;
 }
 const versCoro = () => V.coros[coroSel] || [];
-const verSel = () => Math.min(store.get('vercoro-' + coroSel, 0), Math.max(0, versCoro().length - 1));
+const verSel = () => Math.min(store.get('vercoroN-' + coroSel, 0), Math.max(0, versCoro().length - 1));
 function muestraCoro() {
   const vs = versCoro();
   if (!vs.length) return '';
@@ -294,7 +294,7 @@ function muestraCoro() {
 function creditosMusica() {
   const yt = v => `https://www.youtube.com/watch?v=${v}`;
   const fila = (t, x) => x ? `<li>${t}: <a href="${yt(x.v)}" target="_blank" rel="noopener">${x.de}</a></li>` : '';
-  const gozos = V.coros.map((vs, i) => vs.map(x => fila('Gozos, coro ' + (i + 1) + (i ? ' («Ven, ven, ven»)' : ' («Dulce Jesús mío»)') + (x.nombre ? ', versión ' + x.nombre.toLowerCase() : ''), x)).join('')).join('');
+  const gozos = V.coros.map((vs, i) => vs.map(x => fila('Gozos, coro ' + (i + 1) + (i ? ' («Dulce Jesús mío»)' : ' («Ven, ven, ven»)') + (x.nombre ? ', versión ' + x.nombre.toLowerCase() : ''), x)).join('')).join('');
   const cantos = D.cantos.map(c => { const m = V.cantos[c.id]; return m ? fila(c.titulo + ', con canto', m.canto) + fila(c.titulo + ', pista', m.pista) : ''; }).join('');
   return `<details class="canto"><summary>Créditos de la música</summary><div class="in"><p class="nota">La música suena desde YouTube; cada versión pertenece a sus intérpretes y sellos.</p><ul class="biblio">${gozos}${cantos}</ul></div></details>`;
 }
@@ -366,7 +366,7 @@ function tocarVideo(clave) {
     const [, n, k] = clave.split(':').map(Number);
     item = (V.coros[n] || [])[k]; titulo = 'Coro ' + (n + 1) + (item && item.nombre ? ' · ' + item.nombre : '');
     if (item) {
-      store.set('vercoro-' + n, k);   // el ▶ pequeño de cada estrofa toca la última versión escogida
+      store.set('vercoroN-' + n, k);   // el ▶ pequeño de cada estrofa toca la última versión escogida
       document.querySelectorAll('.mini-play').forEach(b => { b.dataset.yt = clave; });
     }
   }
@@ -523,7 +523,7 @@ app.addEventListener('click', e => {
   const y = e.target.closest('[data-yt]');
   if (y) { tocarVideo(y.dataset.yt); return; }
   const c = e.target.closest('#segCoro button');
-  if (c) { if (yt.sonando && yt.sonando[0] === 'g') pararVideo(); coroSel = +c.dataset.c; store.set('coro', coroSel); vistaPaso(actual.d, actual.s); marcarBotones(); return; }
+  if (c) { if (yt.sonando && yt.sonando[0] === 'g') pararVideo(); coroSel = +c.dataset.c; store.set('coroN', coroSel); vistaPaso(actual.d, actual.s); marcarBotones(); return; }
   const t = e.target.closest('#segTrato button');
   if (t) { trato = t.dataset.t; store.set('trato', trato); vistaInicio(); return; }
   if (e.target.closest('#bFin')) {

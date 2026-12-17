@@ -147,8 +147,8 @@ window.NOV={
 }
 ],
 "coros": [
-"Dulce Jesús mío, mi Niño adorado,<br>¡ven a nuestras almas!, ¡ven, no tardes tanto!<br>¡Ven, no tardes tanto!",
-"Ven, ven, ven, ven a nuestras almas;<br>Jesús, ven, ven; ven, ven,<br>ven a nuestras almas;<br>Jesús, ven, ven a nuestras almas.<br>No tardes tanto, no tardes tanto,<br>Jesús, ven, ven; ven, ven."
+"Ven, ven, ven, ven a nuestras almas;<br>Jesús, ven, ven; ven, ven,<br>ven a nuestras almas;<br>Jesús, ven, ven a nuestras almas.<br>No tardes tanto, no tardes tanto,<br>Jesús, ven, ven; ven, ven.",
+"Dulce Jesús mío, mi Niño adorado,<br>¡ven a nuestras almas!, ¡ven, no tardes tanto!<br>¡Ven, no tardes tanto!"
 ],
 "gozos": [
 "¡Oh Sapiencia suma<br>del Dios soberano,<br>que a infantil alcance<br>te rebajas sacro!<br>¡Oh divino Niño,<br>ven para enseñarnos<br>la prudencia que hace<br>verdaderos sabios!",

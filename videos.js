@@ -31,12 +31,12 @@ window.VIDEOS = {
       canto: { v: 'XMMOkT79syc', de: 'Los Niños Cantores de Navidad' },
       pista: { v: 'ZSBv1Gk1ZxU', de: 'pista karaoke' } }
   },
-  // Muestras de cada coro de los gozos: Coro 1 («Dulce Jesús mío») y Coro 2 («Ven, ven, ven»).
+  // Muestras de cada coro de los gozos: Coro 1 («Ven, ven, ven») y Coro 2 («Dulce Jesús mío»).
   // Cada coro puede tener varias versiones; «nombre» es lo que se ve en el botón.
   coros: [
-    [ { nombre: '', v: '2rEpYEE2ptU', ini: 3, fin: 22, de: 'canal Ukelele y Cuatro Venezolano' } ],
     [ { nombre: 'Infantil', v: '7XlYEUaRXvc', ini: 0, fin: 24, de: 'Grupo Musical Amadeus' },
       { nombre: 'Adultos', v: 'LlTo_O5W8Hs', ini: 0.5, fin: 22, de: 'Jordán de Sajonia' },
-      { nombre: 'Paisa', v: 'YA3Lnfr_v50', ini: 692.5, fin: 717.5, de: 'Padre Carlos Yepes' } ]
+      { nombre: 'Paisa', v: 'YA3Lnfr_v50', ini: 692.5, fin: 717.5, de: 'Padre Carlos Yepes' } ],
+    [ { nombre: '', v: '2rEpYEE2ptU', ini: 3, fin: 22, de: 'canal Ukelele y Cuatro Venezolano' } ],
   ]
 };
