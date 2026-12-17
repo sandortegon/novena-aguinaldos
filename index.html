@@ -188,7 +188,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('nov-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('nov-' + k, JSON.stringify(v)); } catch (e) {} }
 };
-let fs = store.get('fs', 21), trato = store.get('trato', 'tu'), coroSel = store.get('coro', 0), hechos = store.get('hechos', []);
+let fs = store.get('fs', 21), trato = store.get('trato', 'vos'), coroSel = store.get('coro', 0), hechos = store.get('hechos', []);
 const aplicaFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
 aplicaFs();
 $('#bMas').onclick = () => { fs = Math.min(30, fs + 2); aplicaFs(); store.set('fs', fs); };
@@ -254,9 +254,12 @@ const PASOS = [
   { t: 'Gozos', html: () => {
       const coro = D.coros[coroSel];
       const rep = coroSel === 0 ? '¡Ven a nuestras almas! ¡Ven, no tardes tanto!' : 'Ven, ven, ven, ven a nuestras almas…';
+      const play0 = versCoro().length ? `<button class="mini-play" data-yt="g:${coroSel}:${verSel()}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : '';
+      const gozo0 = `<div class="gozo"><b>0</b><div>¡Dulce Jesús mío,<br>mi Niño adorado!<br>¡Ven a nuestras almas!<br>¡Ven, no tardes tanto!<span class="rep">${play0}${coroSel === 0 ? 'Todos cantan el coro' : rep}</span></div></div>`;
       return '<p class="sub" style="margin:0 0 6px">Escojan el coro que van a cantar:</p>' +
         `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
         `<div class="corobox"><h3>Todos cantan:</h3>${muestraCoro()}<span class="coro">${coro}</span></div>` +
+        '<p class="sub" style="margin:14px 0 4px">Los gozos empiezan así, y después se canta el coro escogido:</p>' + gozo0 +
         D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${versCoro().length ? `<button class="mini-play" data-yt="g:${coroSel}:${verSel()}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : ''}${rep}</span>` : ''}</div></div>`).join(''); } },
   { t: 'Oración al Niño Jesús', html: () => oracion(D.ora.nino) },
   { t: 'Villancicos', html: d =>
@@ -441,8 +444,8 @@ function vistaInicio() {
     '<button class="item" data-go="cronica"><span>Historia de la novena<small>Crónica sobre su origen y evolución</small></span></button>' +
     '<button class="item" data-go="glosario"><span>Glosario navideño<small>Qué quieren decir las palabras difíciles</small></span></button>' +
     '</div><h2 class="sec">Cómo leer las oraciones</h2>' +
-    `<div class="seg" id="segTrato"><button aria-pressed="${trato === 'tu'}" data-t="tu">Con «tú» (moderno)</button><button aria-pressed="${trato === 'vos'}" data-t="vos">Con «vos» (tradicional)</button></div>` +
-    '<p class="nota">Ejemplo: «Ayúdanos» o «Ayudadnos». La letra se agranda o se achica con A+ y A− arriba.</p>' +
+    `<div class="seg" id="segTrato"><button aria-pressed="${trato === 'vos'}" data-t="vos">Tradicional</button><button aria-pressed="${trato === 'tu'}" data-t="tu">Moderna</button></div>` +
+    '<p class="nota">Por ejemplo, la tradicional dice «Ayudadnos», «Os ruego», «Acordaos» y «padre putativo de Jesús»; la moderna dice «Ayúdanos», «Te ruego», «Acuérdate» y «padre adoptivo de Jesús». La letra se agranda o se achica con A+ y A− arriba.</p>' +
     `<p class="pres">${D.presentacion}</p>`;
   $('#bTitle').textContent = 'Novena de Aguinaldos';
   nav.hidden = true; prog.hidden = true;
