@@ -145,6 +145,7 @@ body.con-musica #app{padding-bottom:250px}
 .musica button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .musica button i{font-style:normal;display:inline-block;min-width:1.1em}
 .musica+.nota{margin-bottom:12px}
+.musica-t{margin:0 0 6px;font:600 .8em Fredoka,system-ui,sans-serif;color:var(--navy)}
 .evopc{border:2px solid var(--gold);background:var(--gold2);border-radius:16px;margin:0 0 18px;overflow:hidden}
 .evopc>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;font-size:.82em;line-height:1.35;color:var(--ink)}
 .evopc>summary::-webkit-details-marker{display:none}
@@ -256,7 +257,7 @@ const PASOS = [
       return '<p class="sub" style="margin:0 0 6px">Escojan el coro que van a cantar:</p>' +
         `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
         `<div class="corobox"><h3>Todos cantan:</h3>${muestraCoro()}<span class="coro">${coro}</span></div>` +
-        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${V.coros[coroSel] ? `<button class="mini-play" data-yt="g:${coroSel}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : ''}${rep}</span>` : ''}</div></div>`).join(''); } },
+        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${versCoro().length ? `<button class="mini-play" data-yt="g:${coroSel}:${verSel()}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : ''}${rep}</span>` : ''}</div></div>`).join(''); } },
   { t: 'Oración al Niño Jesús', html: () => oracion(D.ora.nino) },
   { t: 'Villancicos', html: d =>
       '<p>Ahora a cantar. Toquen el nombre de un villancico para abrir la letra.</p>' + cantosHTML() +
@@ -278,15 +279,18 @@ function botonesCanto(c) {
   const b = (tipo, txt) => m[tipo] ? `<button data-yt="c:${c.id}:${tipo}" aria-pressed="false"><i>▶</i> ${txt}</button>` : '';
   return `<div class="musica">${b('canto', 'Con canto')}${b('pista', 'Pista sin voz')}</div>`;
 }
+const versCoro = () => V.coros[coroSel] || [];
+const verSel = () => Math.min(store.get('vercoro-' + coroSel, 0), Math.max(0, versCoro().length - 1));
 function muestraCoro() {
-  const m = V.coros[coroSel];
-  if (!m) return '';
-  return `<div class="musica"><button data-yt="g:${coroSel}" aria-pressed="false"><i>▶</i> Escuchar cómo se canta</button></div>`;
+  const vs = versCoro();
+  if (!vs.length) return '';
+  if (vs.length === 1) return `<div class="musica"><button data-yt="g:${coroSel}:0" aria-pressed="false"><i>▶</i> Escuchar cómo se canta</button></div>`;
+  return `<p class="musica-t">Escucha cómo se canta:</p><div class="musica">${vs.map((x, i) => `<button data-yt="g:${coroSel}:${i}" aria-pressed="false"><i>▶</i> ${x.nombre}</button>`).join('')}</div>`;
 }
 function creditosMusica() {
   const yt = v => `https://www.youtube.com/watch?v=${v}`;
   const fila = (t, x) => x ? `<li>${t}: <a href="${yt(x.v)}" target="_blank" rel="noopener">${x.de}</a></li>` : '';
-  const gozos = V.coros.map((x, i) => fila('Gozos, coro ' + (i + 1) + (i ? ' («Ven, ven, ven»)' : ' («Dulce Jesús mío»)'), x)).join('');
+  const gozos = V.coros.map((vs, i) => vs.map(x => fila('Gozos, coro ' + (i + 1) + (i ? ' («Ven, ven, ven»)' : ' («Dulce Jesús mío»)') + (x.nombre ? ', versión ' + x.nombre.toLowerCase() : ''), x)).join('')).join('');
   const cantos = D.cantos.map(c => { const m = V.cantos[c.id]; return m ? fila(c.titulo + ', con canto', m.canto) + fila(c.titulo + ', pista', m.pista) : ''; }).join('');
   return `<details class="canto"><summary>Créditos de la música</summary><div class="in"><p class="nota">La música suena desde YouTube; cada versión pertenece a sus intérpretes y sellos.</p><ul class="biblio">${gozos}${cantos}</ul></div></details>`;
 }
@@ -343,8 +347,12 @@ function tocarVideo(clave) {
     const c = D.cantos.find(x => x.id === id);
     titulo = (c ? c.titulo : '') + (tipo === 'pista' ? ' · pista' : '');
   } else {
-    const n = +clave.split(':')[1];
-    item = V.coros[n]; titulo = 'Coro ' + (n + 1) + ' de los gozos';
+    const [, n, k] = clave.split(':').map(Number);
+    item = (V.coros[n] || [])[k]; titulo = 'Coro ' + (n + 1) + (item && item.nombre ? ' · ' + item.nombre : '');
+    if (item) {
+      store.set('vercoro-' + n, k);   // el ▶ pequeño de cada estrofa toca la última versión escogida
+      document.querySelectorAll('.mini-play').forEach(b => { b.dataset.yt = clave; });
+    }
   }
   if (!item) return;
   yt.sonando = clave; yt.item = item;
@@ -364,12 +372,13 @@ function tocarVideo(clave) {
       yt.player.loadVideoById(o);
       return;
     }
-    const vars = { autoplay: 1, playsinline: 1, rel: 0, start: desde };
-    if (item.fin) vars.end = item.fin;
+    const vars = { autoplay: 1, playsinline: 1, rel: 0 };
+    const o = { videoId: item.v, startSeconds: desde };
+    if (item.fin) o.endSeconds = item.fin;
     yt.player = new YT.Player('ytFrame', {
       width: 200, height: 200, videoId: item.v, host: 'https://www.youtube-nocookie.com', playerVars: vars,
       events: {
-        onReady: e => { if (yt.sonando) e.target.playVideo(); else e.target.stopVideo(); },
+        onReady: e => { if (yt.sonando) e.target.loadVideoById(o); else e.target.stopVideo(); },
         onStateChange: e => { if (e.data === 0 && yt.sonando) pararVideo(); },
         onError: () => avisoYt('Este video no se pudo reproducir aquí.')
       }
