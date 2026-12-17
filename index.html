@@ -163,6 +163,7 @@ body.con-musica #app{padding-bottom:250px}
 .mini-play::after{content:"";position:absolute;inset:-6px}
 .mini-play[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
 .mini-play i{font-style:normal}
+.opc{font:400 .75em Andika,system-ui,sans-serif;color:var(--soft);white-space:nowrap}
 </style>
 <nav id="nav" hidden>
   <button id="bPrev">‹ Atrás</button>
@@ -260,7 +261,7 @@ const PASOS = [
         `<div class="seg" id="segCoro"><button aria-pressed="${coroSel === 0}" data-c="0">Coro 1</button><button aria-pressed="${coroSel === 1}" data-c="1">Coro 2</button></div>` +
         `<div class="corobox"><h3>Todos cantan:</h3>${muestraCoro()}<span class="coro">${coro}</span></div>` +
         '<p class="sub" style="margin:14px 0 4px">Los gozos empiezan así, y después se canta el coro escogido:</p>' + gozo0 +
-        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}${i < 11 ? `<span class="rep">${versCoro().length ? `<button class="mini-play" data-yt="g:${coroSel}:${verSel()}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : ''}${rep}</span>` : ''}</div></div>`).join(''); } },
+        D.gozos.map((g, i) => `<div class="gozo"><b>${i + 1}</b><div>${g}<span class="rep">${versCoro().length ? `<button class="mini-play" data-yt="g:${coroSel}:${verSel()}" aria-pressed="false" aria-label="Escuchar la melodía del coro"><i>▶</i></button>` : ''}${rep}${i === 11 ? ' <small class="opc">(opcional)</small>' : ''}</span></div></div>`).join(''); } },
   { t: 'Oración al Niño Jesús', html: () => oracion(D.ora.nino) },
   { t: 'Villancicos', html: d =>
       '<p>Ahora a cantar. Toquen el nombre de un villancico para abrir la letra.</p>' + cantosHTML() +
