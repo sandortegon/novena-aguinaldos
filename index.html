@@ -330,8 +330,20 @@ async function pedirPantalla() {
 }
 function soltarPantalla() { try { if (yt.lock) yt.lock.release(); } catch (e) {} yt.lock = null; }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && yt.sonando) pedirPantalla(); });
+// Vigila el segundo final de las muestras (así se puede repetir sin volver a descargar el video)
+function vigilarFin() {
+  clearInterval(yt.timer);
+  yt.timer = setInterval(() => {
+    try {
+      if (!yt.sonando || !yt.item || !yt.item.fin || !yt.player || !yt.player.getCurrentTime) return;
+      if (yt.player.getCurrentTime() >= yt.item.fin) pararVideo();
+    } catch (e) {}
+  }, 120);
+}
 function pararVideo() {
-  try { if (yt.player && yt.player.stopVideo) yt.player.stopVideo(); } catch (e) {}
+  clearInterval(yt.timer);
+  // pausa (no «stop»): conserva lo ya descargado para que la repetición arranque al instante
+  try { if (yt.player && yt.player.pauseVideo) yt.player.pauseVideo(); } catch (e) {}
   yt.sonando = null; yt.item = null;
   ytBox.classList.remove('on');
   document.body.classList.remove('con-musica');
@@ -366,19 +378,23 @@ function tocarVideo(clave) {
   cargarAPI().then(() => {
     if (yt.sonando !== clave) return;
     const desde = item.ini || 0;
+    vigilarFin();
     if (yt.player && yt.player.loadVideoById) {
-      const o = { videoId: item.v, startSeconds: desde };
-      if (item.fin) o.endSeconds = item.fin;
-      yt.player.loadVideoById(o);
+      if (yt.cargado === item.v) { yt.player.seekTo(desde, true); yt.player.playVideo(); }   // mismo video: ya está en memoria
+      else { yt.cargado = item.v; yt.player.loadVideoById({ videoId: item.v, startSeconds: desde }); }
       return;
     }
     const vars = { autoplay: 1, playsinline: 1, rel: 0 };
-    const o = { videoId: item.v, startSeconds: desde };
-    if (item.fin) o.endSeconds = item.fin;
+    yt.cargado = item.v;
     yt.player = new YT.Player('ytFrame', {
       width: 200, height: 200, videoId: item.v, host: 'https://www.youtube-nocookie.com', playerVars: vars,
       events: {
-        onReady: e => { if (yt.sonando) e.target.loadVideoById(o); else e.target.stopVideo(); },
+        onReady: e => {
+          if (!yt.sonando) { e.target.pauseVideo(); return; }
+          const it = yt.item;
+          if (it.v !== item.v) { yt.cargado = it.v; e.target.loadVideoById({ videoId: it.v, startSeconds: it.ini || 0 }); }
+          else e.target.loadVideoById({ videoId: item.v, startSeconds: desde });
+        },
         onStateChange: e => { if (e.data === 0 && yt.sonando) pararVideo(); },
         onError: () => avisoYt('Este video no se pudo reproducir aquí.')
       }
@@ -479,6 +495,8 @@ function ruta() {
   else vistaInicio();
   window.scrollTo(0, 0);
   ubicarYt(); marcarBotones();
+  // preparar YouTube de antemano en las pantallas con música (sin mostrar ni reproducir nada)
+  if (/^dia-[1-9]-[57]$/.test(h) || h === 'villancicos') cargarAPI().catch(() => {});
 }
 window.addEventListener('hashchange', ruta);
 
