@@ -226,11 +226,11 @@ window.NOV={
 "id": "zagalillos-del-valle",
 "titulo": "Zagalillos del valle",
 "p": [
-"<span class=\"coro\">Zagalillos del valle, venid,<br>pastorcitos del monte, llegad.<br>La esperanza de un Dios prometido<br>ya vendrá, ya vendrá, ya vendrá.</span> <span class=\"bis\">(bis)</span>",
+"<span class=\"coro\">Zagalillos del valle, venid,<br>pastorcitos del monte, llegad.<br>Esperando el Mesías prometido<br>ya vendrá, ya vendrá, ya vendrá.</span> <span class=\"bis\">(bis)</span>",
 "La esperanza, la gloria y la dicha<br>la tendremos en Él, ¿quién lo duda?<br>Desdichado de aquel que no acuda<br>con la fe que le debe animar.",
-"<span class=\"coro\">Zagalillos del valle, venid,<br>pastorcitos del monte, llegad.<br>La esperanza de un Dios prometido<br>ya vendrá, ya vendrá, ya vendrá.</span> <span class=\"bis\">(bis)</span>",
+"<span class=\"coro\">Zagalillos del valle, venid,<br>pastorcitos del monte, llegad.<br>Esperando el Mesías prometido<br>ya vendrá, ya vendrá, ya vendrá.</span> <span class=\"bis\">(bis)</span>",
 "Nacerá en un establo, zagala;<br>pastorcitos, venid, adoremos;<br>hoy venimos y luego volvemos,<br>y mañana los puede salvar.",
-"<span class=\"coro\">Zagalillos del valle, venid,<br>pastorcitos del monte, llegad.<br>La esperanza de un Dios prometido<br>ya vendrá, ya vendrá, ya vendrá.</span> <span class=\"bis\">(bis)</span>"
+"<span class=\"coro\">Zagalillos del valle, venid,<br>pastorcitos del monte, llegad.<br>Esperando el Mesías prometido<br>ya vendrá, ya vendrá, ya vendrá.</span> <span class=\"bis\">(bis)</span>"
 ]
 },
 {

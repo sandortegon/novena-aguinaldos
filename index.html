@@ -557,7 +557,7 @@ function ruta() {
 window.addEventListener('hashchange', ruta);
 
 // ---------- actualización silenciosa: al cambiar de pantalla, si hay versión nueva, recarga sin avisar
-const VERSION_APP = 'novena-v21';
+const VERSION_APP = 'novena-v22';
 let ultimaRevision = Date.now();
 function revisarVersion() {
   if (Date.now() - ultimaRevision < 60000 || !navigator.onLine) return;
