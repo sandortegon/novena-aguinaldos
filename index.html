@@ -156,6 +156,8 @@ body.con-musica #app{padding-bottom:250px}
 .evsig{font:600 .85em Fredoka,system-ui,sans-serif;color:var(--navy);margin:12px 0 0}
 .info{margin-top:10px}
 .info>summary{font-size:.75em;color:var(--soft);cursor:pointer}
+.completa{margin-top:18px}
+.completa>summary{font:600 .85em Fredoka,system-ui,sans-serif;color:var(--navy)}
 .cita{font:600 .85em/1.3 Fredoka,system-ui,sans-serif;color:var(--red);margin:0 0 10px;text-transform:uppercase;letter-spacing:.02em}
 .ev sup{font:700 .6em Fredoka,system-ui,sans-serif;color:var(--gold);margin-right:2px}
 .resp{margin-top:14px}
@@ -178,6 +180,7 @@ body.con-musica #app{padding-bottom:250px}
 <script src="data.js"></script>
 <script src="videos.js"></script>
 <script src="lecturas.js"></script>
+<script src="breves.js"></script>
 <script>
 {
 const D = window.NOV;
@@ -244,7 +247,11 @@ const PASOS = [
       oracion(D.ora.todos) + `<span class="rub">${D.ora.todos.rubrica}</span>` + cuenta(3) + '<span class="nota">Toca un círculo por cada Gloria al Padre.</span>' },
   { t: 'Consideración', html: d => {
       const x = D.dias[d - 1];
-      return lecturaHTML(d) + `<img class="ilu${altas.includes(x.img) ? ' alta' : ''}" src="img/${x.img}" alt="">` + P(x.p); } },
+      const ilu = `<img class="ilu${altas.includes(x.img) ? ' alta' : ''}" src="img/${x.img}" alt="">`;
+      const breve = trato === 'tu' && window.BREVES && window.BREVES[d - 1];
+      if (!breve) return lecturaHTML(d) + ilu + P(x.p);
+      return lecturaHTML(d) + '<p class="nota">Consideración abreviada</p>' + ilu + P(breve) +
+        `<details class="info completa"><summary>Leer la consideración completa</summary>${P(x.p)}</details>`; } },
   { t: 'Oración a la Santísima Virgen', html: () =>
       oracion(D.ora.virgen) + `<span class="rub">${D.ora.virgen.rubrica}</span>` + cuenta(9) +
       `<span class="nota">Toca un círculo por cada Avemaría. ${D.ora.virgen.nota}</span>` +
@@ -446,7 +453,9 @@ function vistaInicio() {
     '<button class="item" data-go="glosario"><span>Glosario navideño<small>Qué quieren decir las palabras difíciles</small></span></button>' +
     '</div><h2 class="sec">Cómo leer las oraciones</h2>' +
     `<div class="seg" id="segTrato"><button aria-pressed="${trato === 'vos'}" data-t="vos">Tradicional</button><button aria-pressed="${trato === 'tu'}" data-t="tu">Moderna</button></div>` +
-    '<p class="nota">Por ejemplo, la tradicional dice «Ayudadnos», «Os ruego», «Acordaos» y «padre putativo de Jesús»; la moderna dice «Ayúdanos», «Te ruego», «Acuérdate» y «padre adoptivo de Jesús». La letra se agranda o se achica con A+ y A− arriba.</p>' +
+    '<p class="nota">Por ejemplo, la tradicional dice «Ayudadnos», «Os ruego», «Acordaos» y «padre putativo de Jesús»; la moderna dice «Ayúdanos», «Te ruego», «Acuérdate» y «padre adoptivo de Jesús».' +
+    (trato === 'tu' ? ' <b>La versión moderna también trae las consideraciones abreviadas</b> (con opción de leerlas completas).' : ' La versión moderna, además, trae las consideraciones abreviadas.') +
+    ' La letra se agranda o se achica con A+ y A− arriba.</p>' +
     `<p class="pres">${D.presentacion}</p>`;
   $('#bTitle').textContent = 'Novena de Aguinaldos';
   nav.hidden = true; prog.hidden = true;
