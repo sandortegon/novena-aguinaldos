@@ -1,6 +1,7 @@
 /* videos.js — Música de la novena desde YouTube (se reproduce dentro de la app).
    Para cambiar una versión: reemplaza el código de 11 caracteres «v» por el del video nuevo
    (lo que va después de «watch?v=» en el enlace de YouTube) y ajusta «de» con el intérprete.
+   «oculto: true» guarda una versión sin mostrarla en la app.
    En los coros de los gozos, «ini» y «fin» son los segundos donde empieza y termina la muestra. */
 window.VIDEOS = {
   cantos: {
@@ -19,7 +20,7 @@ window.VIDEOS = {
       canto: { v: 'D6z_ZuWm2_g', de: 'Canticuentos y La Pandilla Navideña' } },
     'vamos-pastores-vamos': {
       canto: { v: 'K_JnI2i3kGw', de: 'La Pandilla Navideña' },
-      pista: { v: 'diql1M0Y4r4', de: 'Los Niños Cantores (Colmusica)' } },
+      pista: { v: 'diql1M0Y4r4', de: 'Los Niños Cantores (Colmusica)', oculto: true } },   // guardada, sin mostrar
     'pastores-venid': {
       pista: { v: 'Z7hNJ9N5tTA', de: 'Los Niños Cantores (Colmusica)' } },
     'el-tamborilero': {

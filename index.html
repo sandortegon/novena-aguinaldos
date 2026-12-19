@@ -285,8 +285,9 @@ function cantosHTML() {
   return D.cantos.map(c => `<details class="canto" id="c-${c.id}"><summary>${c.titulo}</summary><div class="in">${botonesCanto(c)}${cantoHTML(c)}</div></details>`).join('');
 }
 function botonesCanto(c) {
-  const m = V.cantos[c.id];
-  if (!m || !(m.canto || m.pista)) return '';
+  const m0 = V.cantos[c.id] || {};
+  const m = { canto: m0.canto && !m0.canto.oculto ? m0.canto : null, pista: m0.pista && !m0.pista.oculto ? m0.pista : null };
+  if (!(m.canto || m.pista)) return '';
   const b = (tipo, txt) => m[tipo] ? `<button data-yt="c:${c.id}:${tipo}" aria-pressed="false"><i>▶</i> ${txt}</button>` : '';
   return `<div class="musica">${b('canto', 'Con canto')}${b('pista', 'Pista sin voz')}</div>`;
 }
@@ -300,7 +301,7 @@ function muestraCoro() {
 }
 function creditosMusica() {
   const yt = v => `https://www.youtube.com/watch?v=${v}`;
-  const fila = (t, x) => x ? `<li>${t}: <a href="${yt(x.v)}" target="_blank" rel="noopener">${x.de}</a></li>` : '';
+  const fila = (t, x) => x && !x.oculto ? `<li>${t}: <a href="${yt(x.v)}" target="_blank" rel="noopener">${x.de}</a></li>` : '';
   const gozos = V.coros.map((vs, i) => vs.map(x => fila('Gozos, coro ' + (i + 1) + (i ? ' («Dulce Jesús mío»)' : ' («Ven, ven, ven»)') + (x.nombre ? ', versión ' + x.nombre.toLowerCase() : ''), x)).join('')).join('');
   const cantos = D.cantos.map(c => { const m = V.cantos[c.id]; return m ? fila(c.titulo + ', con canto', m.canto) + fila(c.titulo + ', pista', m.pista) : ''; }).join('');
   return `<details class="canto"><summary>Créditos de la música</summary><div class="in"><p class="nota">La música suena desde YouTube; cada versión pertenece a sus intérpretes y sellos.</p><ul class="biblio">${gozos}${cantos}</ul></div></details>`;
