@@ -241,8 +241,6 @@ window.NOV={
 "Este precioso Niño,<br>yo me muero por Él:<br>sus ojitos me encantan,<br>su boquita también.<br>El Padre le acaricia,<br>la Madre mira en Él,<br>y los dos extasiados<br>contemplan aquel ser,<br>contemplan aquel ser.",
 "<span class=\"coro\">Vamos, pastores, vamos,<br>vamos a Belén,<br>a ver en ese Niño<br>la gloria del Edén,<br>a ver en ese Niño<br>la gloria del Edén.</span>",
 "Es tan lindo el chiquito<br>que nunca podrá ser<br>que su belleza copien<br>el lápiz y el pincel;<br>pues el eterno Padre,<br>con inmenso poder,<br>hizo que el Hijo fuera<br>excelso como Él,<br>excelso como Él.",
-"<span class=\"coro\">Vamos, pastores, vamos,<br>vamos a Belén,<br>a ver en ese Niño<br>la gloria del Edén,<br>a ver en ese Niño<br>la gloria del Edén.</span>",
-"Yo, pobre pastorcillo,<br>al Niño le diré,<br>no la buenaventura:<br>eso no puede ser.<br>Le diré me perdone<br>lo mucho que pequé,<br>y en la mansión eterna<br>un ladito me dé,<br>un ladito me dé.",
 "<span class=\"coro\">Vamos, pastores, vamos,<br>vamos a Belén,<br>a ver en ese Niño<br>la gloria del Edén,<br>a ver en ese Niño<br>la gloria del Edén.</span>"
 ]
 },
