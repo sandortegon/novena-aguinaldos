@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Novena de Aguinaldos colombiana para leer en el celular, del 16 al 24 de diciembre. Cada noche se recorre paso a paso, en orden, con botones grandes de anterior y siguiente: oraciones, consideración del día, gozos con su coro y villancicos. Letra grande y ajustable, pensada para que la lean niños, con contadores de Avemarías y Glorias, crónica histórica y glosario.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#22355f">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=JSON.parse(localStorage.getItem('nov-tema'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fffdf8;--card:#ffffff;--ink:#1d2740;--soft:#55607a;--navy:#22355f;--red:#b3202a;--gold:#e3a21a;--gold2:#fff1cc;--line:#e7e2d6;--fs:21px;color-scheme:light}
+:root{--bg:#fffdf8;--card:#ffffff;--ink:#141c30;--soft:#454f66;--navy:#22355f;--red:#b3202a;--gold:#e3a21a;--gold2:#fff1cc;--line:#e7e2d6;--fs:21px;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1830;--card:#17223f;--ink:#f3eee2;--soft:#b9c0d4;--navy:#9db4ff;--red:#ff7a7f;--gold:#f2b632;--gold2:#2b2a24;--line:#2b3757;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0f1830;--card:#17223f;--ink:#f3eee2;--soft:#b9c0d4;--navy:#9db4ff;--red:#ff7a7f;--gold:#f2b632;--gold2:#2b2a24;--line:#2b3757;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -192,6 +194,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('nov-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('nov-' + k, JSON.stringify(v)); } catch (e) {} }
 };
+let tema = store.get('tema', 'auto');
 let fs = store.get('fs', 21), trato = store.get('trato', 'vos'), coroSel = store.get('coroN', 0), hechos = store.get('hechos', []);
 const aplicaFs = () => document.documentElement.style.setProperty('--fs', fs + 'px');
 aplicaFs();
@@ -457,6 +460,8 @@ function vistaInicio() {
     '<p class="nota">Por ejemplo, la tradicional dice «Ayudadnos», «Os ruego», «Acordaos» y «padre putativo de Jesús»; la moderna dice «Ayúdanos», «Te ruego», «Acuérdate» y «padre adoptivo de Jesús».' +
     (trato === 'tu' ? ' <b>La versión moderna también trae las consideraciones abreviadas</b> (con opción de leerlas completas).' : ' La versión moderna, además, trae las consideraciones abreviadas.') +
     ' La letra se agranda o se achica con A+ y A− arriba.</p>' +
+    '<h2 class="sec">Colores de la pantalla</h2>' +
+    `<div class="seg" id="segTema"><button aria-pressed="${tema === 'auto'}" data-m="auto">Como el celular</button><button aria-pressed="${tema === 'light'}" data-m="light">Claros</button><button aria-pressed="${tema === 'dark'}" data-m="dark">Oscuros</button></div>` +
     `<p class="pres">${D.presentacion}</p>`;
   $('#bTitle').textContent = 'Novena de Aguinaldos';
   nav.hidden = true; prog.hidden = true;
@@ -515,7 +520,7 @@ function ruta() {
 window.addEventListener('hashchange', ruta);
 
 // ---------- actualización silenciosa: al cambiar de pantalla, si hay versión nueva, recarga sin avisar
-const VERSION_APP = 'novena-v17';
+const VERSION_APP = 'novena-v18';
 let ultimaRevision = Date.now();
 function revisarVersion() {
   if (Date.now() - ultimaRevision < 60000 || !navigator.onLine) return;
@@ -551,6 +556,8 @@ app.addEventListener('click', e => {
   if (y) { tocarVideo(y.dataset.yt); return; }
   const c = e.target.closest('#segCoro button');
   if (c) { if (yt.sonando && yt.sonando[0] === 'g') pararVideo(); coroSel = +c.dataset.c; store.set('coroN', coroSel); vistaPaso(actual.d, actual.s); marcarBotones(); return; }
+  const m = e.target.closest('#segTema button');
+  if (m) { tema = m.dataset.m; store.set('tema', tema); if (tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = tema; vistaInicio(); return; }
   const t = e.target.closest('#segTrato button');
   if (t) { trato = t.dataset.t; store.set('trato', trato); vistaInicio(); return; }
   if (e.target.closest('#bFin')) {
