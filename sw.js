@@ -1,7 +1,7 @@
 // Novena de Aguinaldos: funciona sin internet.
 // Al cambiar cualquier archivo, sube el número de VERSION aquí, en index.html (VERSION_APP) y en version.txt.
 // Así quien tenga la app abierta se actualiza sola al pasar a otra pantalla.
-const VERSION = 'novena-v19';   // igual que VERSION_APP en index.html y que version.txt
+const VERSION = 'novena-v20';   // igual que VERSION_APP en index.html y que version.txt
 const ARCHIVOS = ["./", "index.html", "data.js", "videos.js", "lecturas.js", "breves.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/angel.png", "img/bertilda.jpg", "img/camello.png", "img/cometa.png", "img/estrella.png", "img/jose.png", "img/larrea.jpg", "img/maria.png", "img/novena1784.jpg", "img/ovejas.png", "img/pastor.png", "img/pesebre.png", "img/portada.jpg", "img/rey-blanco.png", "img/rey-morado.png", "img/rey-rojo.png"];
 
 self.addEventListener('install', e => {

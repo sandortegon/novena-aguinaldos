@@ -142,6 +142,8 @@ body.con-musica #app{padding-bottom:250px}
 #yt .cab span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #yt .cab button{width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:16px}
 #yt iframe,#ytFrame{display:block;width:200px;height:200px;border:0}
+#ytSon[hidden]{display:none}
+#ytSon{display:block;width:100%;border:0;background:#e3a21a;color:#22355f;font:700 15px/1.2 Fredoka,system-ui,sans-serif;padding:10px 8px}
 #ytMsg{background:#fff1cc;color:#22355f;font:400 13px/1.35 Andika,system-ui,sans-serif;padding:8px 10px}
 .musica{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
 .musica button{border:2px solid var(--gold);background:var(--gold2);color:var(--navy);border-radius:999px;padding:8px 14px;min-height:44px;font:600 .8em/1.1 Fredoka,system-ui,sans-serif}
@@ -176,6 +178,7 @@ body.con-musica #app{padding-bottom:250px}
 </nav>
 <div id="yt" role="region" aria-label="Música">
   <div class="cab"><span id="ytT"></span><button id="ytX" aria-label="Detener la música">✕</button></div>
+  <button id="ytSon" hidden>🔇 Sin sonido: toca aquí</button>
   <div id="ytMsg" hidden></div>
   <div id="ytFrame"></div>
 </div>
@@ -368,11 +371,27 @@ function vigilarFin() {
     } catch (e) {}
   }, 120);
 }
+// Algunos navegadores arrancan el video de YouTube silenciado (cuando la orden de tocar llega
+// unos instantes después del toque). Se quita el silencio; si el navegador no lo permite, aparece
+// un botón grande: un toque directo sí lo permite.
+function asegurarSonido() {
+  const p = yt.player;
+  try { p.unMute(); p.setVolume(100); } catch (e) {}
+  setTimeout(() => {
+    try { $('#ytSon').hidden = !(yt.sonando && p.isMuted()); } catch (e) {}
+  }, 900);
+}
+$('#ytSon').onclick = () => {
+  const p = yt.player;
+  try { p.unMute(); p.setVolume(100); if (yt.sonando) p.playVideo(); } catch (e) {}
+  setTimeout(() => { try { $('#ytSon').hidden = !p.isMuted(); } catch (e) { $('#ytSon').hidden = true; } }, 700);
+};
 function pararVideo() {
   clearInterval(yt.timer);
   // pausa (no «stop»): conserva lo ya descargado para que la repetición arranque al instante
   try { if (yt.player && yt.player.pauseVideo) yt.player.pauseVideo(); } catch (e) {}
   yt.sonando = null; yt.item = null;
+  $('#ytSon').hidden = true;
   ytBox.classList.remove('on');
   document.body.classList.remove('con-musica');
   soltarPantalla();
@@ -408,6 +427,7 @@ function tocarVideo(clave) {
     const desde = item.ini || 0;
     vigilarFin();
     if (yt.player && yt.player.loadVideoById) {
+      try { yt.player.unMute(); } catch (e) {}
       if (yt.cargado === item.v) { yt.player.seekTo(desde, true); yt.player.playVideo(); }   // mismo video: ya está en memoria
       else { yt.cargado = item.v; yt.player.loadVideoById({ videoId: item.v, startSeconds: desde }); }
       return;
@@ -419,11 +439,12 @@ function tocarVideo(clave) {
       events: {
         onReady: e => {
           if (!yt.sonando) { e.target.pauseVideo(); return; }
+          try { e.target.unMute(); e.target.setVolume(100); } catch (x) {}
           const it = yt.item;
           if (it.v !== item.v) { yt.cargado = it.v; e.target.loadVideoById({ videoId: it.v, startSeconds: it.ini || 0 }); }
           else e.target.loadVideoById({ videoId: item.v, startSeconds: desde });
         },
-        onStateChange: e => { if (e.data === 0 && yt.sonando) pararVideo(); },
+        onStateChange: e => { if (e.data === 0 && yt.sonando) pararVideo(); else if (e.data === 1 && yt.sonando) asegurarSonido(); },
         onError: () => avisoYt('Este video no se pudo reproducir aquí.')
       }
     });
@@ -533,7 +554,7 @@ function ruta() {
 window.addEventListener('hashchange', ruta);
 
 // ---------- actualización silenciosa: al cambiar de pantalla, si hay versión nueva, recarga sin avisar
-const VERSION_APP = 'novena-v19';
+const VERSION_APP = 'novena-v20';
 let ultimaRevision = Date.now();
 function revisarVersion() {
   if (Date.now() - ultimaRevision < 60000 || !navigator.onLine) return;
