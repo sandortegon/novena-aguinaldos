@@ -44,6 +44,7 @@ a{color:var(--navy)}
 <header id="bar">
   <button class="ib" id="bHome" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
   <div class="t" id="bTitle">Novena de Aguinaldos</div>
+  <button class="ib" id="bTema" aria-label="Cambiar a colores claros u oscuros"></button>
   <button class="ib" id="bMenos" aria-label="Letra más pequeña">A−</button>
   <button class="ib" id="bMas" aria-label="Letra más grande">A+</button>
 </header>
@@ -200,6 +201,18 @@ const aplicaFs = () => document.documentElement.style.setProperty('--fs', fs + '
 aplicaFs();
 $('#bMas').onclick = () => { fs = Math.min(30, fs + 2); aplicaFs(); store.set('fs', fs); };
 $('#bMenos').onclick = () => { fs = Math.max(16, fs - 2); aplicaFs(); store.set('fs', fs); };
+// botón de colores: cambia entre claro y oscuro sin importar el tema del celular
+const oscuroAhora = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+const pintaBTema = () => { $('#bTema').textContent = oscuroAhora() ? '☀' : '☾'; };
+function ponerTema(t) {
+  tema = t; store.set('tema', t);
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  pintaBTema();
+  if ($('#segTema')) vistaInicio();
+}
+$('#bTema').onclick = () => ponerTema(oscuroAhora() ? 'light' : 'dark');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pintaBTema);
+pintaBTema();
 $('#bHome').onclick = () => { location.hash = 'inicio'; };
 
 // ---------- utilidades
@@ -520,7 +533,7 @@ function ruta() {
 window.addEventListener('hashchange', ruta);
 
 // ---------- actualización silenciosa: al cambiar de pantalla, si hay versión nueva, recarga sin avisar
-const VERSION_APP = 'novena-v18';
+const VERSION_APP = 'novena-v19';
 let ultimaRevision = Date.now();
 function revisarVersion() {
   if (Date.now() - ultimaRevision < 60000 || !navigator.onLine) return;
@@ -557,7 +570,7 @@ app.addEventListener('click', e => {
   const c = e.target.closest('#segCoro button');
   if (c) { if (yt.sonando && yt.sonando[0] === 'g') pararVideo(); coroSel = +c.dataset.c; store.set('coroN', coroSel); vistaPaso(actual.d, actual.s); marcarBotones(); return; }
   const m = e.target.closest('#segTema button');
-  if (m) { tema = m.dataset.m; store.set('tema', tema); if (tema === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = tema; vistaInicio(); return; }
+  if (m) { ponerTema(m.dataset.m); return; }
   const t = e.target.closest('#segTrato button');
   if (t) { trato = t.dataset.t; store.set('trato', trato); vistaInicio(); return; }
   if (e.target.closest('#bFin')) {
