@@ -364,7 +364,10 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 // Vigila el segundo final de las muestras (así se puede repetir sin volver a descargar el video)
 function vigilarFin() {
   clearInterval(yt.timer);
+  let n = 0;
   yt.timer = setInterval(() => {
+    // cada segundo: si YouTube quedó silenciado, mostrar el botón amarillo
+    if (++n % 8 === 0) try { if (yt.sonando && yt.player.getPlayerState() === 1) $('#ytSon').hidden = !yt.player.isMuted(); } catch (e) {}
     try {
       if (!yt.sonando || !yt.item || !yt.item.fin || !yt.player || !yt.player.getCurrentTime) return;
       if (yt.player.getCurrentTime() >= yt.item.fin) pararVideo();
@@ -554,7 +557,7 @@ function ruta() {
 window.addEventListener('hashchange', ruta);
 
 // ---------- actualización silenciosa: al cambiar de pantalla, si hay versión nueva, recarga sin avisar
-const VERSION_APP = 'novena-v20';
+const VERSION_APP = 'novena-v21';
 let ultimaRevision = Date.now();
 function revisarVersion() {
   if (Date.now() - ultimaRevision < 60000 || !navigator.onLine) return;
