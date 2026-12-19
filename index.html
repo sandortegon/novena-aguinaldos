@@ -514,6 +514,23 @@ function ruta() {
 }
 window.addEventListener('hashchange', ruta);
 
+// ---------- actualización silenciosa: al cambiar de pantalla, si hay versión nueva, recarga sin avisar
+const VERSION_APP = 'novena-v17';
+let ultimaRevision = Date.now();
+function revisarVersion() {
+  if (Date.now() - ultimaRevision < 60000 || !navigator.onLine) return;
+  ultimaRevision = Date.now();
+  fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.text() : '')
+    .then(t => {
+      const nueva = t.trim();
+      if (!/^novena-v\d+$/.test(nueva) || nueva === VERSION_APP || yt.sonando) return;
+      try { if (sessionStorage.getItem('nov-recargada') === nueva) return; sessionStorage.setItem('nov-recargada', nueva); } catch (e) {}
+      location.reload();
+    }).catch(() => {});
+}
+window.addEventListener('hashchange', revisarVersion);
+
 function mover(delta) {
   if (!actual) return;
   const { d, s } = actual;

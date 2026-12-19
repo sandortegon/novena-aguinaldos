@@ -1,6 +1,7 @@
 // Novena de Aguinaldos: funciona sin internet.
-// Al cambiar cualquier archivo, sube el número de VERSION para que todos reciban la actualización.
-const VERSION = 'novena-v16';
+// Al cambiar cualquier archivo, sube el número de VERSION aquí, en index.html (VERSION_APP) y en version.txt.
+// Así quien tenga la app abierta se actualiza sola al pasar a otra pantalla.
+const VERSION = 'novena-v17';   // igual que VERSION_APP en index.html y que version.txt
 const ARCHIVOS = ["./", "index.html", "data.js", "videos.js", "lecturas.js", "breves.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/angel.png", "img/bertilda.jpg", "img/camello.png", "img/cometa.png", "img/estrella.png", "img/jose.png", "img/larrea.jpg", "img/maria.png", "img/novena1784.jpg", "img/ovejas.png", "img/pastor.png", "img/pesebre.png", "img/portada.jpg", "img/rey-blanco.png", "img/rey-morado.png", "img/rey-rojo.png"];
 
 self.addEventListener('install', e => {
@@ -26,7 +27,8 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
   // Archivos propios: primero internet (así llegan los cambios), y sin conexión la copia guardada.
-  e.respondWith(fetch(req).then(res => {
+  // cache: 'no-cache' evita la copia de hasta 10 min del navegador (pregunta al servidor; si no cambió, responde rápido).
+  e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
     const copia = res.clone(); caches.open(VERSION).then(c => c.put(req, copia)); return res;
   }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
 });
